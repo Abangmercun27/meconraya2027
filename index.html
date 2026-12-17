@@ -3030,6 +3030,15 @@
             return "";
         }
 
+        function getGoogleDriveEmbedUrl(url) {
+            if (!url) return "";
+            const match = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=download&)?id=)([a-zA-Z0-9_-]+)/);
+            if (match && match[1]) {
+                return `https://drive.google.com/file/d/${match[1]}/preview`;
+            }
+            return "";
+        }
+
         function stopActiveProductVideo() {
             const videoEl = document.getElementById("mediaModalVideoEl");
             const iframeEl = document.getElementById("mediaModalIframe");
@@ -3104,12 +3113,15 @@
 
                 const videoUrl = (activeMediaProduct.video || "").trim();
                 const ytEmbed = getYouTubeEmbedUrl(videoUrl);
-                if (ytEmbed && iframeEl) {
+                const driveEmbed = getGoogleDriveEmbedUrl(videoUrl);
+                const iframeEmbedUrl = ytEmbed || driveEmbed;
+
+                if (iframeEmbedUrl && iframeEl) {
                     if (videoEl) {
                         videoEl.pause();
                         videoEl.classList.add("hidden");
                     }
-                    iframeEl.src = ytEmbed;
+                    iframeEl.src = iframeEmbedUrl;
                     iframeEl.classList.remove("hidden");
                 } else if (videoEl) {
                     if (iframeEl) {
