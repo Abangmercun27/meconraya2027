@@ -1177,10 +1177,10 @@
     <!-- ===================================================================== -->
     <!-- MODAL LIGHTBOX MEDIA PRODUK (1 GAMBAR & 1 VIDEO SLIDE)                -->
     <!-- ===================================================================== -->
-    <div id="productMediaModal" class="fixed inset-0 z-[70] hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-        <div class="relative bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col">
+    <div id="productMediaModal" class="fixed inset-0 z-[70] hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="relative bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[92vh] shadow-2xl overflow-hidden flex flex-col my-auto">
             <!-- Header Modal Media -->
-            <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-2">
+            <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-2 flex-shrink-0">
                 <div class="min-w-0">
                     <h3 id="mediaModalTitle" class="text-sm sm:text-base font-extrabold text-white truncate">Pratonton Produk</h3>
                     <p id="mediaModalSubtitle" class="text-[11px] text-amber-400 font-semibold">Slaid untuk lihat gambar & video</p>
@@ -1191,33 +1191,38 @@
                 </button>
             </div>
 
-            <!-- Kawasan Slide (Gambar / Video) -->
-            <div class="relative bg-slate-950 flex items-center justify-center min-h-[260px] sm:min-h-[380px] overflow-hidden">
+            <!-- Kawasan Slide (Gambar / Video - Besar & Boleh Discroll Jika Panjang) -->
+            <div class="relative bg-slate-950 flex-1 overflow-y-auto flex items-center justify-center min-h-[340px] sm:min-h-[480px]">
                 <!-- Slide 1: Gambar Produk -->
                 <div id="mediaSlideImage" class="w-full h-full flex items-center justify-center p-3">
-                    <img id="mediaModalImg" src="" alt="Gambar Produk" class="max-h-[65vh] w-auto object-contain rounded-xl shadow-lg">
+                    <img id="mediaModalImg" src="" alt="Gambar Produk" class="max-h-[75vh] w-auto object-contain rounded-xl shadow-lg">
                 </div>
 
                 <!-- Slide 2: Video Produk -->
-                <div id="mediaSlideVideo" class="hidden w-full h-full flex items-center justify-center p-3">
-                    <video id="mediaModalVideoEl" controls playsinline class="hidden max-h-[65vh] w-full rounded-xl bg-black shadow-lg"></video>
-                    <iframe id="mediaModalIframe" src="" title="Video Produk" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
-                        class="hidden w-full aspect-video max-h-[65vh] rounded-xl bg-black shadow-lg border-0"></iframe>
+                <div id="mediaSlideVideo" class="hidden w-full flex flex-col items-center justify-center p-2 sm:p-4 gap-2.5">
+                    <video id="mediaModalVideoEl" controls playsinline preload="metadata" class="hidden w-full max-h-[75vh] rounded-xl bg-black shadow-lg"></video>
+                    <iframe id="mediaModalIframe" src="" title="Video Produk" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="no-referrer"
+                        class="hidden w-full h-[65vh] sm:h-[75vh] min-h-[380px] rounded-xl bg-black shadow-lg border-0"></iframe>
+                    <a id="mediaModalExternalLink" href="#" target="_blank" rel="noopener noreferrer"
+                        class="hidden px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] sm:text-xs font-bold text-amber-300 flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-up-right-from-square"></i>
+                        <span>Video tak keluar? Tekan untuk buka terus</span>
+                    </a>
                 </div>
 
                 <!-- Butang Navigasi Slide Kiri & Kanan -->
                 <button type="button" id="mediaPrevBtn" onclick="switchProductMediaSlide(-1)" aria-label="Slaid sebelumnya"
-                    class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-amber-500 hover:text-slate-950 border border-slate-600 text-white flex items-center justify-center shadow-xl transition active:scale-95">
+                    class="hidden fixed sm:absolute left-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-amber-500 hover:text-slate-950 border border-slate-600 text-white flex items-center justify-center shadow-xl transition active:scale-95 z-10">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
                 <button type="button" id="mediaNextBtn" onclick="switchProductMediaSlide(1)" aria-label="Slaid seterusnya"
-                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-amber-500 hover:text-slate-950 border border-slate-600 text-white flex items-center justify-center shadow-xl transition active:scale-95">
+                    class="hidden fixed sm:absolute right-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/85 hover:bg-amber-500 hover:text-slate-950 border border-slate-600 text-white flex items-center justify-center shadow-xl transition active:scale-95 z-10">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
 
             <!-- Bar Tab Bawah (Gambar / Video) -->
-            <div id="mediaSlideTabs" class="px-4 py-3 bg-slate-950 border-t border-slate-800 flex items-center justify-center gap-2">
+            <div id="mediaSlideTabs" class="px-4 py-3 bg-slate-950 border-t border-slate-800 flex items-center justify-center gap-2 flex-shrink-0">
                 <button type="button" id="mediaTabImageBtn" onclick="setProductMediaSlide(0)"
                     class="px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition">
                     <i class="fa-regular fa-image"></i>
@@ -3096,11 +3101,13 @@
             const vidSlide = document.getElementById("mediaSlideVideo");
             const videoEl = document.getElementById("mediaModalVideoEl");
             const iframeEl = document.getElementById("mediaModalIframe");
+            const extLink = document.getElementById("mediaModalExternalLink");
             const tabImgBtn = document.getElementById("mediaTabImageBtn");
             const tabVidBtn = document.getElementById("mediaTabVideoBtn");
 
             if (index === 0) {
                 stopActiveProductVideo();
+                if (extLink) extLink.classList.add("hidden");
                 imgSlide?.classList.remove("hidden");
                 vidSlide?.classList.add("hidden");
                 if (tabImgBtn) tabImgBtn.className = "px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 bg-amber-500 text-slate-950 transition";
@@ -3115,6 +3122,15 @@
                 const ytEmbed = getYouTubeEmbedUrl(videoUrl);
                 const driveEmbed = getGoogleDriveEmbedUrl(videoUrl);
                 const iframeEmbedUrl = ytEmbed || driveEmbed;
+
+                if (extLink) {
+                    if (videoUrl && !videoUrl.startsWith("data:")) {
+                        extLink.href = videoUrl;
+                        extLink.classList.remove("hidden");
+                    } else {
+                        extLink.classList.add("hidden");
+                    }
+                }
 
                 if (iframeEmbedUrl && iframeEl) {
                     if (videoEl) {
