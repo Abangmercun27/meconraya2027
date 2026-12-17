@@ -334,8 +334,24 @@
                 <div class="flex items-start gap-3 bg-slate-950/70 border border-slate-800/90 rounded-xl p-3">
                     <span class="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
                     <div>
-                        <p class="font-bold text-white">Pilih Produk & Variasi</p>
-                        <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Pilih produk korang dan pastikan variasi yang korang nak.</p>
+                        <p class="font-bold text-white">Pilih Produk</p>
+                        <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Tekan gambar untuk Gambar dan video mercun.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 bg-slate-950/70 border border-slate-800/90 rounded-xl p-3">
+                    <span class="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                    <div>
+                        <p class="font-bold text-white">Tambah ke Troli</p>
+                        <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Tekan butang <span class="text-amber-400 font-bold">+ Tambah</span> pada setiap produk pilihan anda.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 bg-slate-950/70 border border-slate-800/90 rounded-xl p-3">
+                    <span class="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                    <div>
+                        <p class="font-bold text-white">Semak Troli & Isi Maklumat</p>
+                        <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Tekan <span class="text-amber-400 font-bold">Lihat Troli & Pesan</span>, kemudian isi nama, nombor telefon dan kaedah pembayaran.</p>
                     </div>
                 </div>
 
@@ -964,8 +980,13 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Pembeli <span class="text-red-500">*</span></label>
-                            <input type="text" id="buyerName" required placeholder="Masukkan nama penuh anda" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Tarikh Pembelian <span class="text-red-500">*</span></label>
+                            <input type="date" id="purchaseDate" required class="w-full px-3.5 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Panggilan <span class="text-red-500">*</span></label>
+                            <input type="text" id="buyerName" required placeholder="Masukkan nama panggilan anda" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
                         </div>
 
                         <div>
@@ -977,8 +998,8 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Tarikh Pembelian <span class="text-red-500">*</span></label>
-                            <input type="date" id="purchaseDate" required class="w-full px-3.5 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Nota Ringkas (Pilihan)</label>
+                            <textarea id="buyerNote" rows="2" placeholder="Contoh: Hantar ke rumah / Pickup Sendiri" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
                         </div>
 
                         <div>
@@ -1427,165 +1448,10 @@
                                 <input type="number" id="prodPrice" step="0.01" min="0" placeholder="Cth: 25.00"
                                     class="sm:w-44 px-3 py-1.5 bg-slate-950 border border-slate-700 rounded-lg text-xs font-bold text-amber-300 focus:outline-none focus:border-amber-500">
                             </div>
-                        </div>
-
-                        <div class="flex justify-end pt-1">
-                            <button type="submit" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition active:scale-95">
-                                <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Produk
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Senarai Produk Sedia Ada -->
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h4 class="text-sm font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-boxes-stacked text-amber-400"></i>
-                            <span>Senarai Produk (<span id="adminTotalProd">0</span>)</span>
-                        </h4>
-                        <button type="button" onclick="resetToDefaultData()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 transition">
-                            <i class="fa-solid fa-rotate-left mr-1"></i>Tetapkan Semula Data Asal
-                        </button>
-                    </div>
-                    <div id="adminProductList" class="divide-y divide-slate-800 max-h-96 overflow-y-auto">
-                        <!-- Dijana oleh JS -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- KANDUNGAN TAB 2: TAMBAH / UBAH KATEGORI -->
-            <div id="adminTabCategories" class="hidden p-5 space-y-5">
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
-                    <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
-                        <i class="fa-solid fa-folder-plus"></i>
-                        <span>Tambah Kategori Baru</span>
-                    </h3>
-                    <form onsubmit="addNewCategory(event)" class="flex flex-col sm:flex-row gap-2">
-                        <input type="text" id="newCategoryInput" required placeholder="Nama kategori baru (cth: MERCUN VVIP)"
-                            class="flex-1 px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white uppercase focus:outline-none focus:border-amber-500">
-                        <button type="submit" class="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition active:scale-95 whitespace-nowrap">
-                            <i class="fa-solid fa-plus mr-1"></i>Tambah Kategori
-                        </button>
-                    </form>
-                </div>
-
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
-                    <h4 class="text-sm font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-tags text-amber-400"></i>
-                        <span>Senarai Kategori Sedia Ada</span>
-                    </h4>
-                    <div id="adminCategoryList" class="divide-y divide-slate-800">
-                        <!-- Dijana oleh JS -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- KANDUNGAN TAB 3: SEJARAH PEMBELIAN -->
-            <div id="adminTabHistory" class="hidden p-5 space-y-5">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="bg-gradient-to-br from-emerald-950/90 via-slate-900 to-slate-950 border border-emerald-500/40 rounded-xl p-4">
-                        <span class="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider block">Jumlah Jualan</span>
-                        <span id="totalSalesAmount" class="text-xl sm:text-2xl font-black text-emerald-400 mt-1 block">RM 0.00</span>
-                    </div>
-                    <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-4">
-                        <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wider block">Jumlah Pesanan</span>
-                        <span id="totalCompletedOrders" class="text-xl sm:text-2xl font-black text-amber-400 mt-1 block">0</span>
-                    </div>
-                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
-                        <span class="text-[11px] font-semibold text-sky-300 uppercase tracking-wider block">Jumlah Unit Terjual</span>
-                        <span id="totalSoldUnits" class="text-xl sm:text-2xl font-black text-sky-400 mt-1 block">0 unit</span>
-                    </div>
-                </div>
-
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <h4 class="text-sm font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-receipt text-emerald-400"></i>
-                            <span>Rekod Pesanan Pelanggan</span>
-                        </h4>
-                        <div class="flex items-center gap-2">
-                            <input type="text" id="historySearchInput" oninput="renderPurchaseHistory()" placeholder="Cari nama / no. order / tel..."
-                                class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-amber-500">
-                            <button type="button" onclick="clearPurchaseHistory()" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 text-xs font-bold whitespace-nowrap">
-                                <i class="fa-solid fa-trash-can mr-1"></i>Kosongkan
-                            </button>
-                        </div>
-                    </div>
-                    <div id="purchaseHistoryList" class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
-                        <!-- Dijana oleh JS -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- KANDUNGAN TAB 4: LUCKY WHEEL DISKAUN -->
-            <div id="adminTabWheel" class="hidden p-5 space-y-5">
-                <!-- Statistik Ringkas Lucky Wheel -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-4">
-                        <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wider block">Jumlah Putaran</span>
-                        <span id="wheelStatTotalSpins" class="text-xl sm:text-2xl font-black text-amber-400 mt-1 block">0</span>
-                    </div>
-                    <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-4">
-                        <span class="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider block">Jumlah Pemenang</span>
-                        <span id="wheelStatWinners" class="text-xl sm:text-2xl font-black text-emerald-400 mt-1 block">0</span>
-                    </div>
-                    <div class="bg-slate-950 border border-sky-500/30 rounded-xl p-4">
-                        <span class="text-[11px] font-semibold text-sky-300 uppercase tracking-wider block">Sudah Ditebus</span>
-                        <span id="wheelStatRedeemed" class="text-xl sm:text-2xl font-black text-sky-400 mt-1 block">0</span>
-                    </div>
-                </div>
-
-                <!-- Tetapan & Suis Lucky Wheel -->
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
-                        <div class="flex items-center gap-2.5">
-                            <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
-                                <i class="fa-solid fa-dharmachakra"></i>
-                                <span>Tetapan Lucky Wheel Diskaun</span>
-                            </h3>
-                            <span id="wheelStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">AKTIF</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" id="toggleWheelActiveBtn" onclick="toggleWheelDiscountActive()"
-                                class="px-4 py-2 rounded-xl text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5 flex-shrink-0 bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md">
-                                <i class="fa-solid fa-power-off"></i>
-                                <span id="toggleWheelActiveText">Diskaun: HIDUP</span>
-                            </button>
-                            <button type="button" onclick="resetWheelConfigToDefault()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">
-                                Reset Asal
-                            </button>
-                        </div>
-                    </div>
-
-                    <form onsubmit="saveWheelAdminConfig(event)" class="space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-900/70 p-3 rounded-xl border border-slate-800">
-                            <div>
-                                <label for="wheelMinSpendInput" class="block text-xs font-bold text-white">Jumlah Belanja Minimum (RM) Untuk Putar</label>
-                                <p class="text-[11px] text-slate-400">Contoh: 100 bermaksud pelanggan perlu belanja RM100 ke atas.</p>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <input type="number" id="wheelMinSpendInput" min="1" step="1" value="100" required
-                                    class="w-28 px-3 py-1.5 bg-slate-950 border border-amber-500/40 rounded-lg text-sm font-black text-amber-300 text-center">
-                                <div class="text-right">
-                                    <span class="block text-[10px] text-slate-400">Jumlah Peluang</span>
-                                    <span id="wheelTotalWeightBadge" class="text-sm font-black text-emerald-400">100%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="space-y-2">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-xs font-bold text-slate-300">Senarai Segmen Roda (Jenis Hadiah, Label, Nilai & Peluang %)</span>
-                                <button type="button" onclick="addWheelSegmentRow()" class="text-xs bg-slate-800 hover:bg-slate-700 text-amber-400 px-2.5 py-1 rounded-lg border border-slate-700 font-semibold">
-                                    + Tambah Segmen
-                                </button>
-                            </div>
-                            <p class="text-[10px] text-slate-400">
-                                * Pilih <b>Diskaun (%)</b> untuk potongan harga, <b>Hadiah Produk</b> untuk beri produk percuma, atau <b>Tiada Hadiah</b> untuk Cuba Lagi.
-                            </p>
-                            <div id="adminWheelSegmentsList" class="space-y-2">
-                                <!-- Dijana secara dinamik oleh JS -->
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                                <label for="prodDiscountPercent" class="text-xs font-semibold text-slate-300">Pemotongan Harga / Diskaun (%) <span class="text-slate-400 font-normal">(Pilihan)</span></label>
+                                <input type="number" id="prodDiscountPercent" step="1" min="0" max="99" placeholder="Cth: 10 (untuk 10% OFF)"
+                                    class="sm:w-44 px-3 py-1.5 bg-slate-950 border border-rose-500/40 rounded-lg text-xs font-bold text-rose-300 focus:outline-none focus:border-rose-500">
                             </div>
                         </div>
 
@@ -2911,6 +2777,9 @@
                 const activeVar = vars[0];
                 const inStock = product.inStock !== false;
                 const isComingSoon = Boolean(product.isComingSoon);
+                const discountPct = Number(product.discountPercent) || 0;
+                const hasDiscount = discountPct > 0 && activeVar.price !== null && activeVar.price !== undefined && !isNaN(Number(activeVar.price));
+                const discountedPrice = hasDiscount ? Number(activeVar.price) * (1 - discountPct / 100) : activeVar.price;
 
                 const imageHtml = product.image
                     ? `<button type="button" onclick="openProductMediaModal('${product.id}', 0)" class="relative group flex-shrink-0 focus:outline-none" title="Klik untuk lihat gambar${product.video ? " & video" : ""}">
@@ -2938,6 +2807,10 @@
                                         ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300">STOK ADA</span>`
                                         : `<span class="px-2 py-0.5 rounded bg-red-500/15 border border-red-500/30 text-[10px] font-bold text-red-400">HABIS STOK</span>`
                                     }
+                                    ${hasDiscount
+                                        ? `<span class="px-2 py-0.5 rounded bg-rose-600 border border-rose-400/60 text-[10px] font-black text-white animate-pulse">-${discountPct}% OFF</span>`
+                                        : ""
+                                    }
                                 </div>
                                 <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug truncate">${product.name}</h3>
                                 ${product.desc ? `<p class="text-[11px] sm:text-xs text-slate-400 line-clamp-2">${product.desc}</p>` : ""}
@@ -2946,7 +2819,13 @@
                                         <i class="fa-solid fa-box-open text-[10px] text-amber-400"></i>
                                         <span>${product.unitQty ? product.unitQty : "Unit / Kuantiti: -"}</span>
                                     </span>
-                                    <span class="text-base sm:text-lg font-black ${activeVar.price !== null ? "text-amber-400" : "text-slate-300"} whitespace-nowrap leading-tight">${formatPriceRM(activeVar.price)}</span>
+                                    ${hasDiscount
+                                        ? `<div class="flex items-center gap-2 flex-wrap">
+                                                <span class="text-xs font-bold text-slate-400 line-through">${formatPriceRM(activeVar.price)}</span>
+                                                <span class="text-base sm:text-lg font-black text-rose-400 whitespace-nowrap leading-tight">${formatPriceRM(discountedPrice)}</span>
+                                           </div>`
+                                        : `<span class="text-base sm:text-lg font-black ${activeVar.price !== null ? "text-amber-400" : "text-slate-300"} whitespace-nowrap leading-tight">${formatPriceRM(activeVar.price)}</span>`
+                                    }
                                 </div>
                             </div>
                         </div>
@@ -3172,17 +3051,22 @@
                 : [{ name: "STANDARD", price: null }];
             const varIdx = selectedVariations[productId] || 0;
             const chosenVar = vars[varIdx] || vars[0];
+            const discountPct = Number(product.discountPercent) || 0;
+            const finalItemPrice = (discountPct > 0 && chosenVar.price !== null && chosenVar.price !== undefined && !isNaN(Number(chosenVar.price)))
+                ? parseFloat((Number(chosenVar.price) * (1 - discountPct / 100)).toFixed(2))
+                : chosenVar.price;
 
             const existing = cart.find(item => item.productId === product.id && item.variation === chosenVar.name);
             if (existing) {
                 existing.qty += 1;
+                existing.price = finalItemPrice;
             } else {
                 cart.push({
                     productId: product.id,
                     code: product.code || "",
                     name: product.name,
                     variation: chosenVar.name,
-                    price: chosenVar.price,
+                    price: finalItemPrice,
                     qty: 1
                 });
             }
@@ -3413,6 +3297,7 @@
             const buyerName = document.getElementById("buyerName").value.trim();
             const buyerPhone = document.getElementById("buyerPhone").value.trim();
             const purchaseDate = document.getElementById("purchaseDate").value;
+            const buyerNote = (document.getElementById("buyerNote")?.value || "").trim();
             const paymentMethod = document.getElementById("paymentMethod").value;
             const buyerRef = document.getElementById("buyerReference").value.trim();
 
@@ -3436,9 +3321,9 @@
             const waMessage =
 `*PESANAN BARU - ABANG'SFIRECRACKERS* 🧨
 No. Order: *${orderNo}*
-Nama: *${buyerName}*
-No. Tel: ${buyerPhone}
 Tarikh: ${purchaseDate}
+Nama Panggilan: *${buyerName}*
+No. Tel: ${buyerPhone}${buyerNote ? `\nNota: ${buyerNote}` : ""}
 Bayaran: ${paymentMethod}${buyerRef ? `\nRujukan: ${buyerRef}` : ""}
 
 *SENARAI ITEM:*
@@ -3459,6 +3344,7 @@ ${promoText}
                 buyerName,
                 buyerPhone,
                 purchaseDate,
+                buyerNote,
                 paymentMethod,
                 buyerRef: normalizedRef,
                 items: JSON.parse(JSON.stringify(cart)),
@@ -4009,6 +3895,8 @@ ${promoText}
 
             const priceInput = document.getElementById("prodPrice");
             if (priceInput) priceInput.value = "";
+            const discountInput = document.getElementById("prodDiscountPercent");
+            if (discountInput) discountInput.value = "";
         }
 
         function editProduct(prodId) {
@@ -4039,6 +3927,10 @@ ${promoText}
             if (priceInput) {
                 priceInput.value = vars[0].price !== null && vars[0].price !== undefined ? vars[0].price : "";
             }
+            const discountInput = document.getElementById("prodDiscountPercent");
+            if (discountInput) {
+                discountInput.value = (prod.discountPercent && prod.discountPercent > 0) ? prod.discountPercent : "";
+            }
 
             const title = document.getElementById("productFormTitle");
             if (title) title.textContent = `Kemaskini Produk: ${prod.name}`;
@@ -4059,6 +3951,10 @@ ${promoText}
             const video = (document.getElementById("prodVideo")?.value || "").trim();
             const rawPrice = (document.getElementById("prodPrice")?.value || "").trim();
             const prodPrice = rawPrice === "" || isNaN(Number(rawPrice)) ? null : parseFloat(Number(rawPrice).toFixed(2));
+            const rawDiscount = (document.getElementById("prodDiscountPercent")?.value || "").trim();
+            const discountPercent = (rawDiscount === "" || isNaN(Number(rawDiscount)) || Number(rawDiscount) <= 0)
+                ? 0
+                : Math.min(99, parseFloat(Number(rawDiscount).toFixed(0)));
             const variations = [{ name: "STANDARD", price: prodPrice, desc: "" }];
 
             if (editId) {
@@ -4074,6 +3970,7 @@ ${promoText}
                         unitQty,
                         image,
                         video,
+                        discountPercent,
                         variations
                     };
                 }
@@ -4089,6 +3986,7 @@ ${promoText}
                     unitQty,
                     image,
                     video,
+                    discountPercent,
                     variations
                 });
                 showToast(`Produk baharu "${name}" berjaya ditambah!`, "success");
