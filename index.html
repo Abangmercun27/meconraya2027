@@ -508,6 +508,15 @@
             <!-- Lapisan Gelap Lembut Supaya Logo & Teks Tajuk Kekal Kontras & Jelas -->
             <div class="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/45 to-slate-950/65 pointer-events-none"></div>
 
+            <!-- Butang Kawalan Muzik Latar Belakang di Penjuru Atas Kiri Header -->
+            <div class="absolute top-3 left-3 z-30">
+                <button type="button" id="bgMusicToggleBtn" onclick="toggleBgMusic()" title="Hidupkan / Matikan Muzik Latar"
+                    class="hidden px-2.5 h-9 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow-lg transition active:scale-95">
+                    <i id="bgMusicIcon" class="fa-solid fa-volume-high"></i>
+                    <span id="bgMusicLabel" class="hidden sm:inline">Muzik ON</span>
+                </button>
+            </div>
+
             <!-- Menu Titik Tiga (⋮) di Penjuru Atas Kanan Header -->
             <div class="absolute top-3 right-3 z-30">
                 <button type="button" id="headerMenuBtn" onclick="toggleHeaderMenu(event)"
@@ -759,9 +768,9 @@
     </div> <!-- Penutup #appViewportContainer -->
 
     <!-- ===================================================================== -->
-    <!-- WATAK BUDAK KECIL TERAPUNG TEPI KIRI BAWAH MENUNJUK SEPANDUK PROMOSI  -->
+    <!-- WATAK BUDAK KECIL TERAPUNG TEPI KANAN BAWAH MENUNJUK SEPANDUK PROMOSI -->
     <!-- ===================================================================== -->
-    <div id="promoMarqueeBanner" class="fixed bottom-28 sm:bottom-32 left-2 sm:left-4 z-30 select-none">
+    <div id="promoMarqueeBanner" class="fixed bottom-28 sm:bottom-32 right-3 sm:right-5 z-30 select-none">
         <!-- Paparan Penuh Watak Budak + Sepanduk di Tengah-Tengah Pegangan -->
         <div id="mascotPromoExpanded" class="hidden relative flex flex-col items-center">
             <!-- Butang Sorok Mini -->
@@ -829,7 +838,7 @@
         </button>
     </div>
 
-    <!-- BUTANG BULAT TERAPUNG BANTUAN / ROGER STOK (WHATSAPP) DI KANAN BAWAH (MUNCUL SELEPAS 15s - 20s) -->
+    <!-- BUTANG BULAT TERAPUNG BANTUAN / ROGER STOK (WHATSAPP) DI KANAN BAWAH (MUNCUL SELEPAS ANIMASI BUDAK TERBANG HILANG) -->
     <a id="floatingWhatsappBtn" href="https://wa.me/601115006143?text=ABANG%27SFIRECRACKERS*%20%F0%9F%A7%A8%F0%9F%8E%86%0A----------------------------------%0ACarian%20stok%20produk%0ANama%20Produk%3A%0AKod%20Produk%28jika%20ada%29%3A%0AGambar%20Produk%20untuk%20rujukan%28pilihan%29%0A%0ASaya%20cuba%20semak%20dengan%20supplier%20okeyy%20%F0%9F%98%85.%20Saya%20akan%20maklum%20kemudian." target="_blank" rel="noopener noreferrer"
         class="hidden floating-bubble-pulse-2 fixed bottom-28 sm:bottom-32 right-3 sm:right-5 z-30 flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 border-2 border-emerald-200/80 text-white font-extrabold text-xs shadow-2xl shadow-emerald-950/70 transition active:scale-95"
         title="Roger Kita via WhatsApp">
@@ -1352,6 +1361,29 @@
                     </p>
                 </div>
 
+                <!-- Tetapan Muzik Latar Belakang Kedai -->
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-music"></i>
+                            <span>Tetapan Muzik Latar Belakang</span>
+                        </h3>
+                        <button type="button" onclick="resetBgMusic()" class="text-xs text-slate-400 hover:text-red-400 underline">
+                            Buang Lagu
+                        </button>
+                    </div>
+                    <form onsubmit="saveBgMusic(event)" class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="text" id="bgMusicUrlInput" placeholder="Tampal pautan terus MP3 (https://.../lagu.mp3)"
+                            class="flex-1 px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500">
+                        <button type="submit" class="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm rounded-xl transition active:scale-95 whitespace-nowrap">
+                            <i class="fa-solid fa-check mr-1"></i>Simpan Lagu
+                        </button>
+                    </form>
+                    <p class="text-[11px] text-slate-400 mt-1.5">
+                        * Guna pautan URL MP3 supaya ringan di Firebase. Kelantangan muzik akan <b>diperlahankan secara automatik</b> apabila pelanggan memainkan video produk.
+                    </p>
+                </div>
+
                 <!-- Borang Tambah / Kemaskini Produk -->
                 <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
                     <div class="flex items-center justify-between mb-3">
@@ -1457,6 +1489,142 @@
 
                         <div class="flex justify-end pt-1">
                             <button type="submit" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition active:scale-95">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Produk
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Senarai Produk Sedia Ada -->
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-boxes-stacked text-amber-400"></i>
+                            <span>Senarai Produk Sedia Ada (<span id="adminTotalProd">0</span>)</span>
+                        </h4>
+                        <button type="button" onclick="resetToDefaultData()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-bold transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i>Reset Data Asal
+                        </button>
+                    </div>
+                    <div id="adminProductList" class="divide-y divide-slate-800 max-h-96 overflow-y-auto pr-1">
+                        <!-- Dijana oleh JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- KANDUNGAN TAB 2: TAMBAH / UBAH KATEGORI -->
+            <div id="adminTabCategories" class="hidden p-5 space-y-5">
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-tags"></i>
+                        <span>Tambah Kategori Baharu</span>
+                    </h3>
+                    <form onsubmit="addNewCategory(event)" class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="newCategoryInput" required placeholder="Cth: COMBO JIMAT RAYA"
+                            class="flex-1 px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white uppercase focus:outline-none focus:border-amber-500">
+                        <button type="submit" class="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition active:scale-95 whitespace-nowrap">
+                            <i class="fa-solid fa-plus mr-1"></i>Tambah Kategori
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <h4 class="text-sm font-bold text-white">Urus Senarai Kategori Sedia Ada</h4>
+                    <div id="adminCategoryList" class="divide-y divide-slate-800">
+                        <!-- Dijana oleh JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- KANDUNGAN TAB 3: SEJARAH PEMBELIAN -->
+            <div id="adminTabHistory" class="hidden p-5 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-4">
+                        <span class="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider block">Jumlah Jualan</span>
+                        <span id="totalSalesAmount" class="text-xl sm:text-2xl font-black text-emerald-400 mt-1 block">RM 0.00</span>
+                    </div>
+                    <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-4">
+                        <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wider block">Jumlah Pesanan</span>
+                        <span id="totalCompletedOrders" class="text-xl sm:text-2xl font-black text-amber-400 mt-1 block">0</span>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                        <span class="text-[11px] font-semibold text-sky-300 uppercase tracking-wider block">Unit Terjual</span>
+                        <span id="totalSoldUnits" class="text-xl sm:text-2xl font-black text-sky-400 mt-1 block">0 unit</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <h4 class="text-sm font-bold text-white">Rekod Pesanan Pelanggan</h4>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="historySearchInput" oninput="renderPurchaseHistory()" placeholder="Cari nama / no. order / tel..."
+                                class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-amber-500">
+                            <button type="button" onclick="clearPurchaseHistory()" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 text-xs font-bold whitespace-nowrap">
+                                <i class="fa-solid fa-trash-can mr-1"></i>Padam Semua
+                            </button>
+                        </div>
+                    </div>
+                    <div id="purchaseHistoryList" class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+                        <!-- Dijana oleh JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- KANDUNGAN TAB 4: LUCKY WHEEL DISKAUN -->
+            <div id="adminTabWheel" class="hidden p-5 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-4">
+                        <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wider block">Jumlah Putaran</span>
+                        <span id="wheelStatTotalSpins" class="text-xl sm:text-2xl font-black text-amber-400 mt-1 block">0</span>
+                    </div>
+                    <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-4">
+                        <span class="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider block">Jumlah Pemenang</span>
+                        <span id="wheelStatWinners" class="text-xl sm:text-2xl font-black text-emerald-400 mt-1 block">0</span>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                        <span class="text-[11px] font-semibold text-sky-300 uppercase tracking-wider block">Hadiah Ditebus</span>
+                        <span id="wheelStatRedeemed" class="text-xl sm:text-2xl font-black text-sky-400 mt-1 block">0</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider">Tetapan Lucky Wheel Diskaun</h3>
+                            <span id="wheelStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">AKTIF</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="toggleWheelActiveBtn" onclick="toggleWheelDiscountActive()" class="px-4 py-2 rounded-xl text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5 flex-shrink-0 bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md">
+                                <i class="fa-solid fa-power-off"></i>
+                                <span id="toggleWheelActiveText">Diskaun: HIDUP</span>
+                            </button>
+                            <button type="button" onclick="resetWheelConfigToDefault()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-bold">
+                                Reset Asal
+                            </button>
+                        </div>
+                    </div>
+
+                    <form onsubmit="saveWheelAdminConfig(event)" class="space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-900/70 p-3 rounded-xl border border-slate-800">
+                            <label for="wheelMinSpendInput" class="text-xs font-semibold text-slate-300">Had Minimum Belanja untuk Layak Putar (RM)</label>
+                            <input type="number" id="wheelMinSpendInput" min="1" step="1" value="100" required
+                                class="sm:w-36 px-3 py-1.5 bg-slate-950 border border-amber-500/40 rounded-lg text-sm font-extrabold text-amber-300 focus:outline-none focus:border-amber-500">
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-200">Segmen Hadiah & Kebarangkalian (Jumlah: <span id="wheelTotalWeightBadge" class="text-sm font-black text-emerald-400">100%</span>)</span>
+                                <button type="button" onclick="addWheelSegmentRow()" class="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold">
+                                    <i class="fa-solid fa-plus mr-1"></i>Tambah Segmen
+                                </button>
+                            </div>
+                            <div id="adminWheelSegmentsList" class="space-y-2">
+                                <!-- Dijana oleh JS -->
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-1">
+                            <button type="submit" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition active:scale-95">
                                 <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Tetapan Lucky Wheel
                             </button>
                         </div>
@@ -1483,172 +1651,139 @@
                         <!-- Dijana oleh JS -->
                     </div>
                 </div>
-
             </div>
 
-            <!-- KANDUNGAN TAB 5: SISTEM KOMISYEN JUALAN (EJEN / RUJUKAN) -->
+            <!-- KANDUNGAN TAB 5: KOMISYEN JUALAN & PAUTAN KHAS EJEN -->
             <div id="adminTabCommission" class="hidden p-5 space-y-5">
-
-                <!-- Statistik Ringkas Komisyen -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="bg-gradient-to-br from-emerald-950/90 via-slate-900 to-slate-950 border border-emerald-500/40 rounded-xl p-4 shadow-md">
-                        <span class="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider block">Jumlah Komisyen Dijana</span>
+                    <div class="bg-slate-950 border border-emerald-500/30 rounded-xl p-4">
+                        <span class="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider block">Jumlah Komisyen</span>
                         <span id="commStatTotalGenerated" class="text-xl sm:text-2xl font-black text-emerald-400 mt-1 block">RM 0.00</span>
-                        <span class="text-[10px] text-slate-400 mt-0.5 block">Berdasarkan pesanan berujukan</span>
                     </div>
                     <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-4">
-                        <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wider block">Baki Belum Dibayar</span>
+                        <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wider block">Belum Dibayar</span>
                         <span id="commStatUnpaid" class="text-xl sm:text-2xl font-black text-amber-400 mt-1 block">RM 0.00</span>
-                        <span class="text-[10px] text-slate-400 mt-0.5 block">Perlu dijelaskan kepada ejen</span>
                     </div>
                     <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
-                        <span class="text-[11px] font-semibold text-sky-300 uppercase tracking-wider block">Komisyen Sudah Dibayar</span>
+                        <span class="text-[11px] font-semibold text-sky-300 uppercase tracking-wider block">Sudah Dibayar</span>
                         <span id="commStatPaid" class="text-xl sm:text-2xl font-black text-sky-400 mt-1 block">RM 0.00</span>
-                        <span class="text-[10px] text-slate-400 mt-0.5 block">Rekod pembayaran selesai</span>
                     </div>
                 </div>
 
-                <!-- Tetapan Kadar Peratus Komisyen (%) -->
+                <!-- Tetapan Kadar Komisyen -->
                 <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
-                                <i class="fa-solid fa-percent"></i>
-                                <span>Tetapan Kadar Komisyen Semasa</span>
-                            </h3>
-                            <p class="text-[11px] text-slate-400 mt-0.5">
-                                Dikira daripada <b>jumlah pesanan bersih selepas diskaun</b> bagi setiap pesanan yang mempunyai nama/kod Rujukan.
-                            </p>
-                        </div>
-                        <form onsubmit="saveCommissionRateConfig(event)" class="flex items-center gap-2">
-                            <div class="relative w-28">
-                                <input type="number" id="commissionRateInput" min="0" max="100" step="0.5" required
-                                    class="w-full pl-3 pr-7 py-2 bg-slate-900 border border-amber-500/50 rounded-xl text-sm font-extrabold text-amber-300 focus:outline-none focus:border-amber-400">
-                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-black text-slate-400">%</span>
-                            </div>
-                            <button type="submit" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition active:scale-95 whitespace-nowrap">
-                                <i class="fa-solid fa-check mr-1"></i>Simpan Kadar
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- Pengurusan Senarai Ejen & Pautan Khas Rujukan -->
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
-                                <i class="fa-solid fa-user-tag"></i>
-                                <span>Urus Ejen & Pautan Khas (?ref=)</span>
-                            </h3>
-                            <p class="text-[11px] text-slate-400 mt-0.5">
-                                Tambah atau padam nama ejen. Salin pautan khas untuk setiap ejen supaya nama mereka terisi automatik apabila pelanggan membuat pesanan.
-                            </p>
-                        </div>
-                    </div>
-
-                    <form onsubmit="addAgentName(event)" class="flex flex-col sm:flex-row gap-2">
-                        <input type="text" id="newAgentNameInput" required placeholder="Masukkan nama ejen baharu (cth: FARID)"
-                            class="flex-1 px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white uppercase focus:outline-none focus:border-amber-500">
-                        <button type="submit" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition active:scale-95 whitespace-nowrap">
-                            <i class="fa-solid fa-user-plus mr-1"></i>Tambah Ejen
+                    <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-percent"></i>
+                        <span>Tetapan Kadar Komisyen Ejen</span>
+                    </h3>
+                    <form onsubmit="saveCommissionRateConfig(event)" class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                        <label for="commissionRateInput" class="text-xs text-slate-300 flex-1">Kadar peratus komisyen bagi setiap jualan rujukan (%)</label>
+                        <input type="number" id="commissionRateInput" min="0" max="100" step="0.5" value="20" required
+                            class="sm:w-32 px-3 py-2 bg-slate-900 border border-emerald-500/40 rounded-xl text-sm font-extrabold text-emerald-300 focus:outline-none focus:border-emerald-500">
+                        <button type="submit" class="px-5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl transition active:scale-95 whitespace-nowrap">
+                            Simpan Kadar
                         </button>
                     </form>
-
-                    <div id="adminAgentsList" class="divide-y divide-slate-800 bg-slate-900/70 border border-slate-800 rounded-xl">
-                        <!-- Dijana oleh JS -->
-                    </div>
                 </div>
 
-                <!-- Ringkasan Prestasi Mengikut Ejen / Rujukan -->
+                <!-- Urus Senarai Ejen & Pautan Khas -->
                 <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-sm font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-users text-amber-400"></i>
-                            <span>Ringkasan Mengikut Ejen / Rujukan</span>
-                        </h4>
-                        <span class="text-[11px] text-slate-400">Dikelompokkan automatik ikut nama rujukan</span>
-                    </div>
-                    <div id="commissionAgentSummaryList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-users text-sky-400"></i>
+                        <span>Senarai Ejen & Pautan Khas (?ref=)</span>
+                    </h4>
+                    <form onsubmit="addAgentName(event)" class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="newAgentNameInput" required placeholder="Nama ejen baru (cth: FARID)"
+                            class="flex-1 px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white uppercase focus:outline-none focus:border-amber-500">
+                        <button type="submit" class="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl transition active:scale-95 whitespace-nowrap">
+                            <i class="fa-solid fa-plus mr-1"></i>Tambah Ejen
+                        </button>
+                    </form>
+                    <div id="adminAgentsList" class="divide-y divide-slate-800">
                         <!-- Dijana oleh JS -->
                     </div>
                 </div>
 
-                <!-- Senarai Transaksi Pesanan Layak Komisyen -->
+                <!-- Ringkasan Mengikut Ejen -->
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <h4 class="text-sm font-bold text-white">Ringkasan Komisyen Mengikut Ejen</h4>
+                    <div id="commissionAgentSummaryList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Dijana oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Senarai Pesanan Komisyen -->
                 <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div>
-                            <h4 class="text-sm font-bold text-white">Rekod Transaksi Komisyen</h4>
-                            <p class="text-[11px] text-slate-400">Tekan butang status untuk menandakan komisyen sudah dibayar kepada ejen</p>
-                        </div>
-                        <div class="relative sm:w-64">
-                            <i class="fa-solid fa-magnifying-glass text-slate-500 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" id="commissionSearchInput" oninput="renderCommissionDashboard()" placeholder="Cari nama ejen / no. order..."
-                                class="w-full pl-8 pr-3 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-amber-500">
-                        </div>
+                        <h4 class="text-sm font-bold text-white">Rekod Komisyen Pesanan</h4>
+                        <input type="text" id="commissionSearchInput" oninput="renderCommissionDashboard()" placeholder="Cari ejen / no. order / pembeli..."
+                            class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-amber-500">
                     </div>
-
-                    <div id="commissionOrdersList" class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+                    <div id="commissionOrdersList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
                         <!-- Dijana oleh JS -->
                     </div>
                 </div>
-
             </div>
 
-            <!-- KANDUNGAN TAB 6: TETAPAN MAKLUMAT PEMBAYARAN DUITNOW / QR -->
+            <!-- KANDUNGAN TAB 6: MAKLUMAT PEMBAYARAN (DUITNOW / QR) -->
             <div id="adminTabPayment" class="hidden p-5 space-y-5">
-                <div class="bg-slate-950 border border-pink-500/30 rounded-xl p-4">
-                    <div class="flex items-center justify-between mb-2.5">
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                         <h3 class="text-sm font-bold text-pink-400 uppercase tracking-wider flex items-center gap-2">
                             <i class="fa-solid fa-qrcode"></i>
                             <span>Tetapan Maklumat Pembayaran DuitNow / QR</span>
                         </h3>
                         <button type="button" onclick="resetPaymentInfo()" class="text-xs text-slate-400 hover:text-red-400 underline">
-                            Kosongkan Maklumat
+                            Kosongkan
                         </button>
                     </div>
+
                     <form onsubmit="savePaymentInfo(event)" class="space-y-3">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Nama Akaun</label>
-                                <input type="text" id="adminPaymentAccName" placeholder="Cth: ABANG'S ENTERPRISE"
-                                    class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-pink-500">
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Pemilik Akaun</label>
+                                <input type="text" id="adminPaymentAccName" placeholder="Cth: ABANG'S FIRECRACKERS ENTERPRISE"
+                                    class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:border-pink-500">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Nombor Akaun</label>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">No. Akaun Bank / DuitNow</label>
                                 <input type="text" id="adminPaymentAccNo" placeholder="Cth: 123456789012"
-                                    class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-pink-500">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Bank / DuitNow</label>
-                                <input type="text" id="adminPaymentBank" placeholder="Cth: Maybank / DuitNow"
-                                    class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-pink-500">
+                                    class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm font-mono text-white focus:outline-none focus:border-pink-500">
                             </div>
                         </div>
 
-                        <div class="space-y-2">
-                            <label class="block text-[11px] font-semibold text-slate-300">Gambar Kod QR DuitNow (Muat Naik Galeri atau URL)</label>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Bank / Jenis DuitNow</label>
+                            <input type="text" id="adminPaymentBank" placeholder="Cth: Maybank / CIMB / Touch 'n Go eWallet"
+                                class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:border-pink-500">
+                        </div>
+
+                        <div class="bg-slate-900/70 p-3 rounded-xl border border-slate-800 space-y-2">
+                            <label class="block text-xs font-semibold text-slate-300">Gambar Kod QR Pembayaran (Muat Naik Galeri atau URL)</label>
                             <div class="flex flex-col sm:flex-row gap-2">
-                                <label class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-pink-500/50 text-pink-300 font-bold text-xs rounded-xl cursor-pointer flex items-center justify-center gap-2 transition active:scale-95 whitespace-nowrap">
+                                <label class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 border border-pink-500/50 text-pink-300 font-bold text-xs rounded-lg cursor-pointer flex items-center justify-center gap-1.5 transition active:scale-95 whitespace-nowrap">
                                     <i class="fa-solid fa-upload"></i>
-                                    <span>Muat Naik Gambar QR</span>
-                                    <input type="file" id="paymentQrFileInput" accept="image/*" onchange="handleLocalImageUpload(event, 'adminPaymentQrInput', 'adminPaymentQrPreviewBox', 520, 0.85)" class="hidden">
+                                    <span>Pilih Kod QR dari Galeri</span>
+                                    <input type="file" id="paymentQrFileInput" accept="image/*" onchange="handleLocalImageUpload(event, 'adminPaymentQrInput', 'adminPaymentQrPreviewBox', 500, 0.85)" class="hidden">
                                 </label>
-                                <input type="text" id="adminPaymentQrInput" oninput="updateImagePreviewFromInput('adminPaymentQrInput', 'adminPaymentQrPreviewBox')" placeholder="Atau tampal pautan URL gambar QR (https://...)"
-                                    class="flex-1 px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-pink-500">
-                                <button type="submit" class="px-5 py-2 bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs sm:text-sm rounded-xl transition active:scale-95 whitespace-nowrap">
-                                    <i class="fa-solid fa-floppy-disk mr-1"></i>Simpan
-                                </button>
+                                <input type="text" id="adminPaymentQrInput" oninput="updateImagePreviewFromInput('adminPaymentQrInput', 'adminPaymentQrPreviewBox')" placeholder="Atau tampal URL gambar QR (https://...)"
+                                    class="flex-1 px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs text-white focus:outline-none focus:border-pink-500">
                             </div>
-                            <div id="adminPaymentQrPreviewBox" class="hidden items-center justify-between gap-2.5 bg-slate-900/90 border border-slate-800 rounded-xl p-2">
+                            <div id="adminPaymentQrPreviewBox" class="hidden mt-2 flex items-center justify-between gap-2 bg-slate-950 border border-slate-800 rounded-lg p-2">
                                 <div class="flex items-center gap-2.5">
-                                    <img src="" alt="Pratonton Kod QR" class="w-14 h-14 rounded-lg object-contain bg-white border border-pink-500/40 p-0.5">
-                                    <span class="text-[11px] text-emerald-300 font-semibold">Gambar kod QR sedia disimpan & dipaparkan kepada pelanggan.</span>
+                                    <img src="" alt="Pratonton QR" class="w-14 h-14 rounded-lg object-contain bg-white p-1 border border-slate-700">
+                                    <span class="text-[11px] text-emerald-300 font-semibold">Kod QR sedia dipaparkan kepada pembeli</span>
                                 </div>
                                 <button type="button" onclick="clearUploadedImageField('adminPaymentQrInput', 'paymentQrFileInput', 'adminPaymentQrPreviewBox')" class="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 text-[11px] font-bold">
                                     Buang QR
                                 </button>
                             </div>
+                        </div>
+
+                        <div class="flex justify-end pt-1">
+                            <button type="submit" class="px-5 py-2.5 bg-pink-600 hover:bg-pink-500 text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition active:scale-95">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Maklumat Pembayaran
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -1799,10 +1934,16 @@
         const STORAGE_KEY_COMMISSION_RATE = "abangsfirecrackers_commission_rate_v1";
         const STORAGE_KEY_AGENTS = "abangsfirecrackers_agents_v1";
         const STORAGE_KEY_PAYMENT_INFO = "abangsfirecrackers_payment_info_v1";
+        const STORAGE_KEY_BG_MUSIC = "abangsfirecrackers_bg_music_v1";
 
         const DEFAULT_AGENTS = ["AIMAN", "ADIB", "IZHAN"];
 
         let brandLogoUrl = "";
+        let bgMusicUrl = "";
+        let bgMusicEnabled = true;
+        let bgMusicAudio = new Audio();
+        bgMusicAudio.loop = true;
+        bgMusicAudio.volume = 0.45;
         let paymentInfo = {
             accountName: "",
             accountNo: "",
@@ -2222,6 +2363,7 @@
             }
 
             brandLogoUrl = localStorage.getItem(STORAGE_KEY_BRAND_LOGO) || "";
+            bgMusicUrl = localStorage.getItem(STORAGE_KEY_BG_MUSIC) || "";
 
             const savedPayment = safeParse(STORAGE_KEY_PAYMENT_INFO, null);
             if (savedPayment && typeof savedPayment === "object") {
@@ -2248,12 +2390,27 @@
             const modal = document.getElementById("welcomeGuideModal");
             if (modal) modal.classList.add("hidden");
 
+            // Mulakan muzik latar selepas interaksi pertama pengguna
+            if (bgMusicUrl && bgMusicEnabled) {
+                bgMusicAudio.play().catch(() => {});
+            }
+
             const mascot = document.getElementById("mascotPromoExpanded");
+            const waBtn = document.getElementById("floatingWhatsappBtn");
             if (mascot) {
                 mascot.classList.remove("hidden");
                 mascot.classList.remove("mascot-promo-float");
                 void mascot.offsetWidth;
+                mascot.addEventListener("animationend", function onMascotEnd(e) {
+                    if (e.animationName === "mascotBalloonFloatUp") {
+                        mascot.classList.add("hidden");
+                        if (waBtn) waBtn.classList.remove("hidden");
+                        mascot.removeEventListener("animationend", onMascotEnd);
+                    }
+                });
                 mascot.classList.add("mascot-promo-float");
+            } else if (waBtn) {
+                waBtn.classList.remove("hidden");
             }
         }
 
@@ -2316,6 +2473,80 @@
             renderContent(mainBox, "w-full h-full object-cover rounded-2xl");
             renderContent(welcomeBox, "w-full h-full object-cover rounded-xl");
             renderContent(paymentBox, "w-full h-full object-cover rounded-lg");
+        }
+
+        function applyBgMusic() {
+            const btn = document.getElementById("bgMusicToggleBtn");
+            const input = document.getElementById("bgMusicUrlInput");
+            if (input && document.activeElement !== input) {
+                input.value = bgMusicUrl || "";
+            }
+            if (!btn) return;
+            if (!bgMusicUrl) {
+                btn.classList.add("hidden");
+                bgMusicAudio.pause();
+                bgMusicAudio.src = "";
+                return;
+            }
+            btn.classList.remove("hidden");
+            if (bgMusicAudio.src !== bgMusicUrl) {
+                bgMusicAudio.src = bgMusicUrl;
+            }
+            updateBgMusicButtonUI();
+        }
+
+        function updateBgMusicButtonUI() {
+            const icon = document.getElementById("bgMusicIcon");
+            const label = document.getElementById("bgMusicLabel");
+            if (icon) {
+                icon.className = bgMusicEnabled ? "fa-solid fa-volume-high text-amber-300" : "fa-solid fa-volume-xmark text-slate-400";
+            }
+            if (label) {
+                label.textContent = bgMusicEnabled ? "Muzik ON" : "Muzik OFF";
+            }
+        }
+
+        function toggleBgMusic() {
+            if (!bgMusicUrl) return;
+            bgMusicEnabled = !bgMusicEnabled;
+            if (bgMusicEnabled) {
+                bgMusicAudio.play().catch(() => {});
+            } else {
+                bgMusicAudio.pause();
+            }
+            updateBgMusicButtonUI();
+        }
+
+        function setBgMusicDuck(isDucking) {
+            if (!bgMusicUrl || !bgMusicEnabled) return;
+            bgMusicAudio.volume = isDucking ? 0.06 : 0.45;
+        }
+
+        function saveBgMusic(e) {
+            e.preventDefault();
+            const val = (document.getElementById("bgMusicUrlInput")?.value || "").trim();
+            bgMusicUrl = val;
+            localStorage.setItem(STORAGE_KEY_BG_MUSIC, bgMusicUrl);
+            applyBgMusic();
+            if (bgMusicUrl && bgMusicEnabled) {
+                bgMusicAudio.play().catch(() => {});
+            }
+            if (typeof window.pushStoreStateToCloud === "function") {
+                window.pushStoreStateToCloud();
+            }
+            showToast(bgMusicUrl ? "Muzik latar belakang berjaya disimpan!" : "Muzik latar belakang telah dibuang.", "success");
+        }
+
+        function resetBgMusic() {
+            bgMusicUrl = "";
+            localStorage.removeItem(STORAGE_KEY_BG_MUSIC);
+            const inp = document.getElementById("bgMusicUrlInput");
+            if (inp) inp.value = "";
+            applyBgMusic();
+            if (typeof window.pushStoreStateToCloud === "function") {
+                window.pushStoreStateToCloud();
+            }
+            showToast("Muzik latar belakang telah dibuang.", "info");
         }
 
         function applyPaymentInfo() {
@@ -2572,6 +2803,7 @@
                 categories,
                 products,
                 brandLogoUrl,
+                bgMusicUrl,
                 paymentInfo,
                 commissionRatePercent: COMMISSION_RATE_PERCENT,
                 agentsList,
@@ -2597,6 +2829,11 @@
                 brandLogoUrl = data.brandLogoUrl;
                 localStorage.setItem(STORAGE_KEY_BRAND_LOGO, brandLogoUrl);
                 applyBrandLogo();
+            }
+            if (typeof data.bgMusicUrl === "string") {
+                bgMusicUrl = data.bgMusicUrl;
+                localStorage.setItem(STORAGE_KEY_BG_MUSIC, bgMusicUrl);
+                applyBgMusic();
             }
             if (data.paymentInfo && typeof data.paymentInfo === "object") {
                 paymentInfo = {
@@ -2829,18 +3066,18 @@
                                 </div>
                             </div>
                         </div>
-
-                        <div class="flex items-center flex-shrink-0 pl-2.5 sm:pl-4 border-l border-slate-800/80">
+                        <div class="flex items-center flex-shrink-0 pl-2 sm:pl-3 border-l border-slate-800/80">
                             <button type="button"
                                 ${!inStock || isComingSoon ? "disabled" : ""}
                                 onclick="addToCart('${product.id}')"
-                                class="px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95 whitespace-nowrap ${
+                                title="${isComingSoon ? "Akan Datang" : "Tambah ke Troli"}"
+                                aria-label="${isComingSoon ? "Akan Datang" : "Tambah ke Troli"}"
+                                class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl text-sm sm:text-base font-black flex items-center justify-center transition active:scale-95 ${
                                     !inStock || isComingSoon
                                         ? "bg-slate-800 text-slate-500 cursor-not-allowed"
                                         : "bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20"
                                 }">
-                                <i class="fa-solid fa-plus"></i>
-                                <span>${isComingSoon ? "Nanti" : "Tambah"}</span>
+                                <i class="fa-solid ${isComingSoon ? "fa-clock" : "fa-plus"}"></i>
                             </button>
                         </div>
                     </div>
@@ -2986,12 +3223,14 @@
 
             if (index === 0) {
                 stopActiveProductVideo();
+                setBgMusicDuck(false);
                 if (extLink) extLink.classList.add("hidden");
                 imgSlide?.classList.remove("hidden");
                 vidSlide?.classList.add("hidden");
                 if (tabImgBtn) tabImgBtn.className = "px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 bg-amber-500 text-slate-950 transition";
                 if (tabVidBtn && activeMediaProduct.video) tabVidBtn.className = "px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 bg-slate-800 text-slate-200 hover:bg-slate-700 transition";
             } else {
+                setBgMusicDuck(true);
                 imgSlide?.classList.add("hidden");
                 vidSlide?.classList.remove("hidden");
                 if (tabVidBtn) tabVidBtn.className = "px-4 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 bg-amber-500 text-slate-950 transition";
@@ -3038,6 +3277,7 @@
 
         function closeProductMediaModal() {
             stopActiveProductVideo();
+            setBgMusicDuck(false);
             activeMediaProduct = null;
             document.getElementById("productMediaModal")?.classList.add("hidden");
         }
@@ -4694,6 +4934,7 @@ ${promoText}
             detectReferralFromUrl();
             populateBuyerReferenceSelect();
             applyBrandLogo();
+            applyBgMusic();
             applyPaymentInfo();
             applyWheelEnabledVisibility();
             renderCategoryTabs();
@@ -4707,15 +4948,6 @@ ${promoText}
             drawLuckyWheel(0);
             initFireworksAnimation();
             initRandomFlyingBanners();
-
-            // Paparkan butang WhatsApp terapung secara rawak selepas 15 hingga 20 saat
-            const waDelayMs = 15000 + Math.floor(Math.random() * 5001);
-            setTimeout(() => {
-                const waBtn = document.getElementById("floatingWhatsappBtn");
-                if (waBtn) {
-                    waBtn.classList.remove("hidden");
-                }
-            }, waDelayMs);
         }
 
         if (document.readyState === "loading") {
