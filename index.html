@@ -399,8 +399,7 @@
                 <div class="flex items-center gap-2.5">
                     <div id="welcomeLogoBox" class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black text-base shadow-md overflow-hidden flex-shrink-0">
                         🧨
-                <p class="relative z-10 font-blackburn text-center text-xs sm:text-sm md:text-base font-black tracking-wider uppercase leading-snug mt-1.5 bg-gradient-to-r from-amber-200 via-white to-amber-200 bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">ABANG MERCUN X BRO'S FIRECRACKER<br><span class="text-amber-400 tracking-widest italic inline-block">COLLABORATION</span></p>
-            </div>
+                    </div>
                     <div>
                         <h3 class="text-sm sm:text-base font-extrabold text-white leading-tight">Cara Membuat Pembelian</h3>
                         <p class="text-[11px] text-amber-300 font-semibold">Selamat Datang ke ABANG MERCUN (TELUK GONG)!</p>
@@ -477,7 +476,7 @@
     <div id="appViewportContainer" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 overflow-x-hidden transition-all duration-300">
         
         <!-- HEADER / NAVBAR (Latar Belakang Bunga Api Malam Rujukan ba11.jpg) -->
-        <header class="relative overflow-hidden mt-3 pt-6 pb-8 sm:pt-8 sm:pb-12 px-4 min-h-[300px] sm:min-h-[390px] rounded-2xl header-fireworks-bg border border-amber-500/45 shadow-2xl shadow-red-950/50 flex flex-col items-center justify-center text-center gap-3.5 sm:gap-4">
+        <header class="relative overflow-hidden mt-3 pt-4 pb-6 sm:pt-5 sm:pb-8 px-4 min-h-[210px] sm:min-h-[250px] rounded-2xl header-fireworks-bg border border-amber-500/45 shadow-2xl shadow-red-950/50 flex flex-col items-center justify-center text-center gap-2 sm:gap-2.5">
             <!-- Ilustrasi Bunga Api Malam (Emas Atas Kanan, Hijau Tengah, Merah Bawah Kiri) -->
             <svg class="absolute inset-0 w-full h-full pointer-events-none select-none opacity-95" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
@@ -644,18 +643,28 @@
                 <path d="M81 98 L95 102 M83 103 L93 97" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
             </svg>
 
-            <!-- Butang Kawalan Muzik Latar Belakang di Penjuru Atas Kiri Header -->
-            <button type="button" id="bgMusicToggleBtn" onclick="toggleBgMusic()"
-                aria-label="Kawalan Muzik Latar Belakang"
-                title="Hidup / Mati Muzik Latar Belakang"
-                class="absolute top-3 left-3 z-30 h-9 px-3 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-600/80 text-slate-100 text-xs font-extrabold flex items-center gap-1.5 shadow-lg transition active:scale-95">
-                <i id="bgMusicIcon" class="fa-solid fa-music text-slate-400"></i>
-                <span id="bgMusicLabel" class="hidden sm:inline">Tiada Lagu</span>
-            </button>
+            <!-- Baris Atas Selari: Butang Muzik (Kiri), Logo Utama (Tengah), Troli & Titik Tiga (Kanan) -->
+            <div class="relative z-30 w-full grid grid-cols-3 items-center gap-2">
+                <!-- Kiri: Butang Kawalan Muzik -->
+                <div class="flex justify-start">
+                    <button type="button" id="bgMusicToggleBtn" onclick="toggleBgMusic()"
+                        aria-label="Kawalan Muzik Latar Belakang"
+                        title="Hidup / Mati Muzik Latar Belakang"
+                        class="h-9 px-3 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-600/80 text-slate-100 text-xs font-extrabold flex items-center gap-1.5 shadow-lg transition active:scale-95">
+                        <i id="bgMusicIcon" class="fa-solid fa-music text-slate-400"></i>
+                        <span id="bgMusicLabel" class="hidden sm:inline">Tiada Lagu</span>
+                    </button>
+                </div>
 
-            <!-- Menu Titik Tiga (⋮) & Butang Troli di Penjuru Atas Kanan Header -->
-            <div class="absolute top-3 right-3 z-30 flex flex-col items-end gap-1.5">
-                <div class="flex items-center gap-2">
+                <!-- Tengah: Logo Utama (Selari dengan Troli & Titik Tiga) -->
+                <div class="flex justify-center">
+                    <div id="brandLogoBox" class="relative z-10 w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 flex items-center justify-center text-slate-950 font-black text-7xl sm:text-8xl overflow-hidden flex-shrink-0">
+                        🧨
+                    </div>
+                </div>
+
+                <!-- Kanan: Butang Troli & Menu Titik Tiga (⋮) -->
+                <div class="flex items-center justify-end gap-2">
                     <button type="button" onclick="toggleCartModal()"
                         aria-label="Troli Pesanan"
                         title="Lihat Troli Pesanan"
@@ -683,33 +692,15 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Tab Padat Carian Kategori di Bawah Butang Troli & Titik Tiga -->
-                <div class="relative">
-                    <button type="button" id="headerCatSearchBtn" onclick="toggleHeaderCategoryDropdown(event)"
-                        class="h-7 px-2.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-amber-200 text-[10px] font-extrabold tracking-wide flex items-center gap-1 shadow-md whitespace-nowrap transition active:scale-95">
-                        <i class="fa-solid fa-magnifying-glass text-[9px] text-amber-400"></i>
-                        <span>CARIAN KATEGORI</span>
-                        <i class="fa-solid fa-chevron-down text-[8px] text-amber-300/80"></i>
-                    </button>
-                    <div id="headerCategoryDropdown" class="hidden absolute right-0 mt-1.5 w-48 max-h-60 overflow-y-auto bg-slate-900/95 border border-amber-500/40 rounded-xl shadow-2xl text-left backdrop-blur-md">
-                        <!-- Senarai kategori dijana oleh JS -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- Logo Utama di Bahagian Atas & Tengah Halaman (Besar Penuh Header) -->
-            <div id="brandLogoBox" class="relative z-10 w-44 h-44 sm:w-64 sm:h-64 md:w-72 md:h-72 flex items-center justify-center text-slate-950 font-black text-7xl sm:text-8xl overflow-hidden flex-shrink-0">
-                🧨
             </div>
 
             <!-- Tajuk Utama di Tengah -->
             <div class="relative z-10 w-full flex flex-col items-center">
-                <h1 class="relative z-10 font-golden-panda text-3xl sm:text-5xl font-normal tracking-wide uppercase bg-gradient-to-b from-white via-yellow-200 to-amber-400 bg-clip-text text-transparent drop-shadow">
+                <h1 class="relative z-10 font-golden-panda text-2xl sm:text-4xl font-normal tracking-wide uppercase bg-gradient-to-b from-white via-yellow-200 to-amber-400 bg-clip-text text-transparent drop-shadow">
                     ABANG <span class="bg-gradient-to-b from-yellow-200 via-red-400 to-red-600 bg-clip-text text-transparent">MERCUN</span>
                 </h1>
-                <p class="relative z-10 text-xs sm:text-base font-extrabold tracking-widest uppercase text-amber-300 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] -mt-0.5">(TELUK GONG)</p>
-                <p class="relative z-10 font-blackburn text-center text-xs sm:text-sm md:text-base font-black tracking-wider uppercase leading-snug mt-1.5 bg-gradient-to-r from-amber-200 via-white to-amber-200 bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">ABANG MERCUN X BRO'S FIRECRACKER<br><span class="text-amber-400 tracking-widest italic inline-block">COLLABORATION</span></p>
+                <p class="relative z-10 text-[11px] sm:text-sm font-extrabold tracking-widest uppercase text-amber-300 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] -mt-0.5">(TELUK GONG)</p>
+                <p class="relative z-10 font-blackburn text-center text-[11px] sm:text-xs md:text-sm font-black tracking-wider uppercase leading-snug mt-1 bg-gradient-to-r from-amber-200 via-white to-amber-200 bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">ABANG MERCUN X BRO'S FIRECRACKER<br><span class="text-amber-400 tracking-widest italic inline-block">COLLABORATION</span></p>
             </div>
 
             <!-- 2 LALUAN BANNER TERBANG DITURUNKAN LALU TEPAT DI ATAS KEPALA BUDAK-BUDAK -->
@@ -898,6 +889,21 @@
             <i class="fa-solid fa-truck-fast"></i>
             <span>SEMAK PESANAN</span>
         </button>
+
+        <!-- Tab Padat Carian Kategori di Bawah Bar Semak Pesanan -->
+        <div class="relative z-20 flex justify-end">
+            <div class="relative">
+                <button type="button" id="headerCatSearchBtn" onclick="toggleHeaderCategoryDropdown(event)"
+                    class="h-9 px-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-amber-200 text-xs font-extrabold tracking-wide flex items-center gap-1.5 shadow-md whitespace-nowrap transition active:scale-95">
+                    <i class="fa-solid fa-magnifying-glass text-[11px] text-amber-400"></i>
+                    <span>CARIAN KATEGORI</span>
+                    <i class="fa-solid fa-chevron-down text-[10px] text-amber-300/80"></i>
+                </button>
+                <div id="headerCategoryDropdown" class="hidden absolute right-0 mt-1.5 w-52 max-h-60 overflow-y-auto bg-slate-900/95 border border-amber-500/40 rounded-xl shadow-2xl text-left backdrop-blur-md">
+                    <!-- Senarai kategori dijana oleh JS -->
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- PEMBUNGKUS KATALOG PRODUK (1 PRODUK 1 TAB PANJANG, 8 PRODUK SETIAP HALAMAN) -->
@@ -1055,10 +1061,13 @@
                             <label class="block text-xs font-semibold text-slate-300">Rujukan Ejen (Pilihan)</label>
                             <span id="autoRefBadge" class="hidden text-[10px] font-bold text-sky-400">Dikunci melalui pautan ejen</span>
                         </div>
-                        <select id="buyerReference"
+                        <select id="buyerReferenceSelect" onchange="handleBuyerReferenceSelectChange()"
                             class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500">
-                            <option value="">-- Tiada Rujukan / Belian Terus --</option>
+                            <option value="">-- Tiada Rujukan Ejen --</option>
                         </select>
+                        <input type="text" id="buyerReference" placeholder="Taip nama ejen secara manual (cth: Aiman)"
+                            class="hidden mt-2 w-full px-3.5 py-2 bg-slate-950 border border-amber-500/50 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500">
+                        <p class="text-[10px] text-slate-400 mt-1">Pilih dari senarai atau pilih "Tulis Manual" (huruf besar/kecil tidak kisah).</p>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-300 mb-1">Nota Tambahan (Pilihan)</label>
@@ -3808,24 +3817,49 @@ ${promoText}
         }
 
         function populateBuyerReferenceSelect() {
-            const select = document.getElementById("buyerReference");
+            const select = document.getElementById("buyerReferenceSelect");
+            const input = document.getElementById("buyerReference");
             const badge = document.getElementById("autoRefBadge");
-            if (!select) return;
+            if (!input) return;
 
-            const currentVal = lockedReferralAgent || select.value;
-            select.innerHTML = `<option value="">-- Tiada Rujukan / Belian Terus --</option>` +
-                agentsList.map(agent => `<option value="${agent}">${agent}</option>`).join("");
-
-            if (currentVal) {
-                select.value = currentVal;
+            if (select) {
+                const optionsHtml = [
+                    `<option value="">-- Tiada Rujukan Ejen --</option>`,
+                    ...agentsList.map(agent => `<option value="${agent}">${agent}</option>`),
+                    `<option value="__MANUAL__">Tulis Manual (Lain-lain)...</option>`
+                ];
+                select.innerHTML = optionsHtml.join("");
             }
+
             if (lockedReferralAgent) {
-                select.value = lockedReferralAgent;
-                select.disabled = true;
+                if (select) {
+                    select.value = lockedReferralAgent;
+                    select.disabled = true;
+                }
+                input.value = lockedReferralAgent;
+                input.readOnly = true;
+                input.classList.add("hidden");
                 badge?.classList.remove("hidden");
             } else {
-                select.disabled = false;
+                if (select) select.disabled = false;
+                input.readOnly = false;
                 badge?.classList.add("hidden");
+                handleBuyerReferenceSelectChange();
+            }
+        }
+
+        function handleBuyerReferenceSelectChange() {
+            const select = document.getElementById("buyerReferenceSelect");
+            const input = document.getElementById("buyerReference");
+            if (!select || !input || lockedReferralAgent) return;
+
+            if (select.value === "__MANUAL__") {
+                input.classList.remove("hidden");
+                input.value = "";
+                input.focus();
+            } else {
+                input.classList.add("hidden");
+                input.value = select.value;
             }
         }
 
