@@ -870,8 +870,17 @@
             </div>
         </div>
     </div>
+        <!-- Bar Semak Pesanan di Bawah Header -->
+        <div class="relative z-20 mt-2 mb-2">
+            <button type="button" onclick="toggleOrderTrackModal()"
+                class="w-full py-2.5 px-4 rounded-xl bg-sky-950/90 hover:bg-sky-900 border border-sky-400/60 text-sky-200 text-xs sm:text-sm font-black tracking-wide flex items-center justify-center gap-2 shadow-lg transition active:scale-[0.99]">
+                <i class="fa-solid fa-magnifying-glass-location text-sky-400"></i>
+                <span>SEMAK PESANAN</span>
+            </button>
+        </div>
+
         <!-- Tab Padat Troli & Carian Kategori di Bawah Bar Semak Pesanan -->
-        <div class="relative z-20 flex items-center justify-between gap-2">
+        <div class="relative z-[60] flex items-center justify-between gap-2">
             <!-- Butang Troli (Dipindahkan ke Bawah Header) -->
             <button type="button" onclick="toggleCartModal()"
                 aria-label="Troli Pesanan"
@@ -882,14 +891,14 @@
                 <span id="headerCartCount" class="min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center shadow">0</span>
             </button>
 
-            <div class="relative">
+            <div class="relative z-[60]">
                 <button type="button" id="headerCatSearchBtn" onclick="toggleHeaderCategoryDropdown(event)"
                     class="h-9 px-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-amber-200 text-xs font-extrabold tracking-wide flex items-center gap-1.5 shadow-md whitespace-nowrap transition active:scale-95">
                     <i class="fa-solid fa-magnifying-glass text-[11px] text-amber-400"></i>
                     <span>CARIAN KATEGORI</span>
                     <i class="fa-solid fa-chevron-down text-[10px] text-amber-300/80"></i>
                 </button>
-                <div id="headerCategoryDropdown" class="hidden absolute right-0 mt-1.5 w-52 max-h-60 overflow-y-auto bg-slate-900/95 border border-amber-500/40 rounded-xl shadow-2xl text-left backdrop-blur-md">
+                <div id="headerCategoryDropdown" class="hidden absolute right-0 mt-1.5 w-56 max-h-72 overflow-y-auto bg-slate-900 border border-amber-500/60 rounded-xl shadow-2xl text-left z-[70]">
                     <!-- Senarai kategori dijana oleh JS -->
                 </div>
             </div>
@@ -897,7 +906,7 @@
     </div>
 
     <!-- PEMBUNGKUS KATALOG PRODUK (1 PRODUK 1 TAB PANJANG, 8 PRODUK SETIAP HALAMAN) -->
-    <div class="relative min-h-[240px] mt-3">
+    <div class="relative z-10 min-h-[240px] mt-3">
         <!-- SENARAI KATALOG PRODUK (1 KOLUM PENUH / TAB PANJANG) -->
         <main id="productsGrid" class="relative z-10 grid grid-cols-1 gap-3 sm:gap-4">
             <!-- Kad produk dijana oleh JS -->
@@ -1095,16 +1104,17 @@
             <input type="tel" id="wheelPhoneInput" placeholder="Masukkan No. Tel WhatsApp anda..."
                 class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-xs sm:text-sm text-white text-center focus:outline-none focus:border-amber-500">
             <button type="button" id="spinWheelBtn" onclick="spinDiscountWheel()"
-                class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-sm shadow-lg transition active:scale-95">
+                class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-black text-sm shadow-lg transition active:scale-95">
                 PUTAR RODA SEKARANG!
             </button>
-            <div id="wheelResultBanner" class="hidden rounded-xl p-3 text-center border">
-                <p id="wheelResultTitle" class="text-xs sm:text-sm font-black"></p>
+            <div id="wheelResultBanner" class="hidden mt-3 w-full rounded-xl p-3 text-center border bg-emerald-950/90 border-emerald-500/60 text-emerald-200">
+                <p id="wheelResultTitle" class="text-sm font-black"></p>
                 <p id="wheelResultDesc" class="text-[11px] mt-0.5"></p>
+                <button type="button" onclick="closeLuckyWheelPopup(true)"
+                    class="mt-2.5 px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition">
+                    Teruskan ke Borang Pesanan
+                </button>
             </div>
-            <button type="button" onclick="closeLuckyWheelPopup(true)" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
-                Teruskan ke Borang Pesanan
-            </button>
         </div>
     </div>
 
@@ -1995,8 +2005,9 @@
         // Nombor WhatsApp Rasmi ABANG'SFIRECRACKERS
         const WHATSAPP_NUMBER = "601115006143";
         const OWNER_PIN = "@admin1";
-        const STORAGE_KEY_PRODUCTS = "abangsfirecrackers_products_v1";
-        const STORAGE_KEY_CATEGORIES = "abangsfirecrackers_categories_v1";
+        const APP_VERSION = "v2.0";
+        const STORAGE_KEY_PRODUCTS = "abangsfirecrackers_products_v2";
+        const STORAGE_KEY_CATEGORIES = "abangsfirecrackers_categories_v2";
         const STORAGE_KEY_CART = "abangsfirecrackers_cart_v1";
         const STORAGE_KEY_HISTORY = "abangsfirecrackers_history_v1";
         const STORAGE_KEY_WHEEL_PHONES = "abangsfirecrackers_wheel_phones_v1";
@@ -2048,12 +2059,16 @@
         // Senarai Kategori Asal
         const DEFAULT_CATEGORIES = [
             "SEMUA PRODUK",
+            "COMBO RAYA",
+            "POP POPO",
             "BUNGA API",
-            "MERCUN",
-            "DAS&ROKET",
-            "FOUNTAIN(AIR PANCUT)",
-            "MERDEKA SHOT(CAKE)",
-            "PROMO RAYA COMBO"
+            "ROKET",
+            "LETUPAN DARAT",
+            "FOUNTAIN (AIR PANCUT)",
+            "TONGKAT MAGIK",
+            "LETUPAN UDARA",
+            "PAPAN CINA",
+            "MERDEKA SHOT (BATERI)"
         ];
 
         // Data Produk Asal Mengikut Spesifikasi Lengkap (1 emoji di belakang nama produk)
@@ -2087,7 +2102,7 @@
                 id: "p3",
                 code: "MC01",
                 name: "MERCUN BOLA(SIAM) 💣",
-                category: "MERCUN",
+                category: "LETUPAN DARAT",
                 desc: "",
                 variations: [
                     { name: "STANDARD", price: null }
@@ -2097,7 +2112,7 @@
                 id: "p4",
                 code: "MC02",
                 name: "MERCUN TELUR NAGA 🐉",
-                category: "MERCUN",
+                category: "LETUPAN DARAT",
                 desc: "",
                 variations: [
                     { name: "KECIK", price: null },
@@ -2108,7 +2123,7 @@
                 id: "p5",
                 code: "MC03",
                 name: "MERCUN NAGA 3MINIT 🔥",
-                category: "MERCUN",
+                category: "LETUPAN DARAT",
                 desc: "",
                 variations: [
                     { name: "STANDARD", price: null }
@@ -2118,7 +2133,7 @@
                 id: "p6",
                 code: "MC04",
                 name: "MERCUN MANCIS 🧨",
-                category: "MERCUN",
+                category: "LETUPAN DARAT",
                 desc: "",
                 variations: [
                     { name: "BIASA", price: null },
@@ -2129,7 +2144,7 @@
                 id: "p7",
                 code: "MC05",
                 name: "MERCUN GASING 🌀",
-                category: "MERCUN",
+                category: "LETUPAN DARAT",
                 desc: "",
                 variations: [
                     { name: "STANDARD", price: null }
@@ -2139,7 +2154,7 @@
                 id: "p8",
                 code: "MC06",
                 name: "MERCUN CILIPADI 🌶️",
-                category: "MERCUN",
+                category: "LETUPAN DARAT",
                 desc: "",
                 variations: [
                     { name: "STANDARD", price: null }
@@ -2149,7 +2164,7 @@
                 id: "p9",
                 code: "MC07",
                 name: "MERCUN PAPAN 💥",
-                category: "MERCUN",
+                category: "PAPAN CINA",
                 desc: "",
                 variations: [
                     { name: "8KAKI", price: null },
@@ -2160,7 +2175,7 @@
                 id: "p10",
                 code: "MC08",
                 name: "MERCUN AISKRIM 🍦",
-                category: "MERCUN",
+                category: "LETUPAN DARAT",
                 desc: "",
                 variations: [
                     { name: "KECIK", price: null },
@@ -2173,7 +2188,7 @@
                 id: "p11",
                 code: "DR01",
                 name: "THUNDER CLAP ⚡",
-                category: "DAS&ROKET",
+                category: "LETUPAN UDARA",
                 desc: "",
                 variations: [
                     { name: "STANDARD", price: null }
@@ -2183,7 +2198,7 @@
                 id: "p12",
                 code: "DR02",
                 name: "DAS SHOT 🚀",
-                category: "DAS&ROKET",
+                category: "ROKET",
                 desc: "",
                 variations: [
                     { name: "15SHOT", price: null },
@@ -2194,7 +2209,7 @@
                 id: "p13",
                 code: "DR03",
                 name: "LEMANG(BANANA) 🎋",
-                category: "DAS&ROKET",
+                category: "LETUPAN DARAT",
                 desc: "",
                 variations: [
                     { name: "KECIL", price: null },
@@ -2205,19 +2220,19 @@
                 id: "p14",
                 code: "DR04",
                 name: "DAS ROMAN SHOT 🕯️",
-                category: "DAS&ROKET",
+                category: "TONGKAT MAGIK",
                 desc: "",
                 variations: [
                     { name: "STANDARD", price: null }
                 ]
             },
 
-            // FOUNTAIN(AIR PANCUT)
+            // FOUNTAIN (AIR PANCUT)
             {
                 id: "p15",
                 code: "FT01",
                 name: "FOUNTAIN MERAK 🦚",
-                category: "FOUNTAIN(AIR PANCUT)",
+                category: "FOUNTAIN (AIR PANCUT)",
                 desc: "",
                 variations: [
                     { name: "STANDARD", price: null }
@@ -2227,7 +2242,7 @@
                 id: "p16",
                 code: "FT02",
                 name: "FOUNTAIN BULAT ⛲",
-                category: "FOUNTAIN(AIR PANCUT)",
+                category: "FOUNTAIN (AIR PANCUT)",
                 desc: "",
                 variations: [
                     { name: "STANDARD", price: null }
@@ -2237,19 +2252,19 @@
                 id: "p17",
                 code: "FT03",
                 name: "FOUNTAIN TIGA SEGI 🔺",
-                category: "FOUNTAIN(AIR PANCUT)",
+                category: "FOUNTAIN (AIR PANCUT)",
                 desc: "",
                 variations: [
                     { name: "STANDARD", price: null }
                 ]
             },
 
-            // MERDEKA SHOT(CAKE)
+            // MERDEKA SHOT (BATERI)
             {
                 id: "p18",
                 code: "MS01",
                 name: "16SHOT MERDEKA 🎆",
-                category: "MERDEKA SHOT(CAKE)",
+                category: "MERDEKA SHOT (BATERI)",
                 desc: "",
                 variations: [
                     { name: '4"', price: null },
@@ -2260,7 +2275,7 @@
                 id: "p19",
                 code: "MS02",
                 name: "25SHOT MERDEKA 🎇",
-                category: "MERDEKA SHOT(CAKE)",
+                category: "MERDEKA SHOT (BATERI)",
                 desc: "",
                 variations: [
                     { name: '4"', price: null },
@@ -2271,7 +2286,7 @@
                 id: "p20",
                 code: "MS03",
                 name: "36SHOT MERDEKA 🎆",
-                category: "MERDEKA SHOT(CAKE)",
+                category: "MERDEKA SHOT (BATERI)",
                 desc: "",
                 variations: [
                     { name: '4"', price: null },
@@ -2282,7 +2297,7 @@
                 id: "p21",
                 code: "MS04",
                 name: "49SHOT MERDEKA 🎇",
-                category: "MERDEKA SHOT(CAKE)",
+                category: "MERDEKA SHOT (BATERI)",
                 desc: "",
                 variations: [
                     { name: '4"', price: null },
@@ -2293,7 +2308,7 @@
                 id: "p22",
                 code: "MS05",
                 name: "138SHOT MERDEKA 🎆",
-                category: "MERDEKA SHOT(CAKE)",
+                category: "MERDEKA SHOT (BATERI)",
                 desc: "",
                 variations: [
                     { name: '4"', price: null },
@@ -2301,12 +2316,12 @@
                 ]
             },
 
-            // PROMO RAYA COMBO
+            // COMBO RAYA
             {
                 id: "p23",
                 code: "PR01",
                 name: "COMING SOON 🎁",
-                category: "PROMO RAYA COMBO",
+                category: "COMBO RAYA",
                 desc: "",
                 isComingSoon: true,
                 variations: [
@@ -2405,7 +2420,7 @@
 
             const savedCats = safeParse(STORAGE_KEY_CATEGORIES, null);
             categories = Array.isArray(savedCats) && savedCats.length > 0
-                ? savedCats
+                ? [...new Set([...DEFAULT_CATEGORIES, ...savedCats])]
                 : [...DEFAULT_CATEGORIES];
 
             const savedProds = safeParse(STORAGE_KEY_PRODUCTS, null);
@@ -4546,63 +4561,63 @@ ${promoText}
             if (dd) dd.classList.add("hidden");
             if (!catDd) return;
 
-            const willOpen = catDd.classList.contains("hidden");
-            if (willOpen) {
-                catDd.innerHTML = categories.map(cat => {
+            const isHidden = catDd.classList.contains("hidden");
+            if (isHidden) {
+                const allCategories = [...new Set([...DEFAULT_CATEGORIES, ...(Array.isArray(categories) ? categories : [])])];
+                catDd.innerHTML = allCategories.map(cat => {
                     const isSelected = selectedCategory === cat;
                     const safeCat = cat.replace(/'/g, "\\'");
                     return `
                         <button type="button" onclick="selectCategoryFromHeader('${safeCat}')"
-                            class="w-full px-3 py-2 text-[11px] font-bold flex items-center justify-between gap-2 border-b border-slate-800/80 last:border-b-0 transition ${
+                            class="w-full px-3.5 py-2.5 text-xs font-bold flex items-center justify-between gap-2 border-b border-slate-800 last:border-b-0 transition text-left ${
                                 isSelected ? "bg-amber-500/20 text-amber-300" : "text-slate-100 hover:bg-slate-800"
                             }">
                             <span class="truncate">${cat}</span>
-                            ${isSelected ? `<i class="fa-solid fa-check text-[10px] text-amber-400"></i>` : ""}
+                            ${isSelected ? `<i class="fa-solid fa-check text-[10px] text-amber-400 flex-shrink-0"></i>` : ""}
                         </button>
                     `;
                 }).join("");
+                catDd.classList.remove("hidden");
+            } else {
+                catDd.classList.add("hidden");
             }
-            catDd.classList.toggle("hidden");
         }
 
         function selectCategoryFromHeader(cat) {
+            const catDd = document.getElementById("headerCategoryDropdown");
+            if (catDd) catDd.classList.add("hidden");
             selectCategory(cat);
-            document.getElementById("headerCategoryDropdown")?.classList.add("hidden");
             document.getElementById("productsGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
-        document.addEventListener("click", (e) => {
-            const dd = document.getElementById("headerMenuDropdown");
-            const btn = document.getElementById("headerMenuBtn");
-            if (dd && !dd.classList.contains("hidden") && !dd.contains(e.target) && (!btn || !btn.contains(e.target))) {
-                dd.classList.add("hidden");
-            }
-            const catDd = document.getElementById("headerCategoryDropdown");
-            const catBtn = document.getElementById("headerCatSearchBtn");
-            if (catDd && !catDd.classList.contains("hidden") && !catDd.contains(e.target) && (!catBtn || !catBtn.contains(e.target))) {
-                catDd.classList.add("hidden");
-            }
-        });
-
-        let isOwnerAuthenticated = false;
+        let isOwnerPinVerified = false;
 
         function toggleOwnerModal() {
-            const modal = document.getElementById("ownerModal");
-            if (!modal) return;
-            if (!modal.classList.contains("hidden")) {
-                modal.classList.add("hidden");
+            const ownerModal = document.getElementById("ownerModal");
+            if (!ownerModal) return;
+
+            if (!ownerModal.classList.contains("hidden")) {
+                ownerModal.classList.add("hidden");
                 return;
             }
-            if (!isOwnerAuthenticated) {
-                document.getElementById("pinErrorText")?.classList.add("hidden");
+
+            if (!isOwnerPinVerified) {
+                const pinModal = document.getElementById("ownerPinModal");
                 const pinInput = document.getElementById("ownerPinInput");
-                if (pinInput) pinInput.value = "";
-                document.getElementById("ownerPinModal")?.classList.remove("hidden");
+                const errText = document.getElementById("pinErrorText");
+                if (errText) errText.classList.add("hidden");
+                if (pinInput) {
+                    pinInput.value = "";
+                    pinInput.type = "password";
+                }
+                const eyeIcon = document.getElementById("pinEyeIcon");
+                if (eyeIcon) eyeIcon.className = "fa-regular fa-eye";
+                pinModal?.classList.remove("hidden");
                 setTimeout(() => pinInput?.focus(), 100);
                 return;
             }
-            modal.classList.remove("hidden");
-            populateCategorySelect();
+
+            ownerModal.classList.remove("hidden");
             renderAdminProductList();
             renderAdminCategoryList();
             renderPurchaseHistory();
@@ -4617,25 +4632,47 @@ ${promoText}
         }
 
         function togglePinVisibility() {
-            const inp = document.getElementById("ownerPinInput");
-            const icon = document.getElementById("pinEyeIcon");
-            if (!inp) return;
-            const isPass = inp.type === "password";
-            inp.type = isPass ? "text" : "password";
-            if (icon) icon.className = isPass ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+            const pinInput = document.getElementById("ownerPinInput");
+            const eyeIcon = document.getElementById("pinEyeIcon");
+            if (!pinInput) return;
+            const isHidden = pinInput.type === "password";
+            pinInput.type = isHidden ? "text" : "password";
+            if (eyeIcon) {
+                eyeIcon.className = isHidden ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+            }
         }
 
         function verifyOwnerPin(e) {
             e.preventDefault();
-            const val = (document.getElementById("ownerPinInput")?.value || "").trim();
-            if (val === OWNER_PIN) {
-                isOwnerAuthenticated = true;
+            const pinInput = document.getElementById("ownerPinInput");
+            const errText = document.getElementById("pinErrorText");
+            const enteredPin = (pinInput?.value || "").trim();
+
+            if (enteredPin === OWNER_PIN) {
+                isOwnerPinVerified = true;
                 closeOwnerPinModal();
                 toggleOwnerModal();
             } else {
-                document.getElementById("pinErrorText")?.classList.remove("hidden");
+                if (errText) errText.classList.remove("hidden");
+                if (pinInput) {
+                    pinInput.focus();
+                    pinInput.select();
+                }
             }
         }
+
+        document.addEventListener("click", (e) => {
+            const menuBtn = document.getElementById("headerMenuBtn");
+            const menuDd = document.getElementById("headerMenuDropdown");
+            if (menuDd && !menuDd.classList.contains("hidden") && !menuDd.contains(e.target) && !menuBtn?.contains(e.target)) {
+                menuDd.classList.add("hidden");
+            }
+            const catBtn = document.getElementById("headerCatSearchBtn");
+            const catDd = document.getElementById("headerCategoryDropdown");
+            if (catDd && !catDd.classList.contains("hidden") && !catDd.contains(e.target) && !catBtn?.contains(e.target)) {
+                catDd.classList.add("hidden");
+            }
+        });
 
         function switchAdminTab(tab) {
             const tabs = ["products", "categories", "history", "wheel", "commission", "payment"];
