@@ -9,6 +9,7 @@
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Shrikhand&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Shojumaru&family=Metal+Mania&family=Black+Ops+One&display=swap" rel="stylesheet">
     <!-- Font Awesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
@@ -249,6 +250,23 @@
                 0 6px 14px rgba(239, 68, 68, 0.8),
                 0 0 26px rgba(250, 204, 21, 0.65);
         }
+        /* Gaya Golden Panda Font untuk Tajuk Utama ABANG MERCUN */
+        .font-golden-panda {
+            font-family: 'Golden Panda', 'Shojumaru', 'Fredoka', cursive, sans-serif;
+            letter-spacing: 0.06em;
+            transform: rotate(-1deg);
+            -webkit-text-stroke: 1px rgba(153, 27, 27, 0.85);
+            text-shadow:
+                0 2px 0 #DC2626,
+                0 4px 0 #991B1B,
+                0 6px 14px rgba(239, 68, 68, 0.8),
+                0 0 26px rgba(250, 204, 21, 0.65);
+        }
+        /* Gaya Blackburn Font untuk Sub-Tajuk ABANG MERCUN X BRO'S FIRECRACKER */
+        .font-blackburn {
+            font-family: 'Blackburn', 'Metal Mania', 'Black Ops One', serif;
+            letter-spacing: 0.08em;
+        }
         /* Latar Belakang Header Bunga Api Malam (Rujukan ba11.jpg) */
         .header-fireworks-bg {
             background: radial-gradient(circle at 75% 25%, rgba(245, 158, 11, 0.22), rgba(15, 23, 42, 0.96) 65%);
@@ -294,6 +312,51 @@
         #categoryTabsWrapper:active .cat-pill-item {
             animation-play-state: paused;
         }
+        /* Animasi Roket Bunga Api Terbang & Letupan Teks SELAMAT HARI RAYA 2027 */
+        @keyframes rayaRocketFlyUp {
+            0% {
+                transform: translate(-50%, 105vh) scale(0.9);
+                opacity: 1;
+            }
+            82% {
+                transform: translate(-50%, 38vh) scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, 34vh) scale(0.2);
+                opacity: 0;
+            }
+        }
+        @keyframes rayaTextExplode {
+            0% {
+                transform: translate(-50%, -50%) scale(0.15);
+                opacity: 0;
+                filter: blur(6px);
+            }
+            20% {
+                transform: translate(-50%, -50%) scale(1.12);
+                opacity: 1;
+                filter: blur(0px);
+            }
+            38% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            82% {
+                transform: translate(-50%, -50%) scale(1.03);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -55%) scale(1.18);
+                opacity: 0;
+            }
+        }
+        .raya-rocket-launch {
+            animation: rayaRocketFlyUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .raya-text-burst {
+            animation: rayaTextExplode 3.4s ease-out forwards;
+        }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans min-h-screen relative selection:bg-amber-500 selection:text-slate-950 pb-28">
@@ -304,6 +367,24 @@
 
     <!-- Kanvas Animasi Bunga Api Lapisan Hadapan (Tidak Mengganggu Klik / Sentuhan) -->
     <canvas id="fireworksCanvas" class="fixed inset-0 z-40 pointer-events-none w-full h-full"></canvas>
+
+    <!-- Lapisan Khas Animasi Roket Bunga Api & Letupan Teks SELAMAT HARI RAYA 2027 -->
+    <div id="rayaFireworkIntroOverlay" class="fixed inset-0 z-[55] hidden pointer-events-none overflow-hidden">
+        <!-- Roket Bunga Api Terbang dari Bawah ke Atas -->
+        <div id="rayaRocketEl" class="hidden absolute left-1/2 top-0 flex flex-col items-center">
+            <div class="w-3.5 h-3.5 rounded-full bg-yellow-200 shadow-[0_0_20px_#FACC15,0_0_40px_#EF4444]"></div>
+            <div class="w-1.5 h-16 bg-gradient-to-b from-amber-300 via-orange-500 to-transparent rounded-full -mt-0.5"></div>
+        </div>
+        <!-- Teks Letupan Selepas Roket Meletup -->
+        <div id="rayaTextBurstEl" class="hidden absolute left-1/2 top-[38%] text-center px-4 w-full max-w-2xl">
+            <p class="font-golden-panda text-3xl sm:text-5xl md:text-6xl font-black uppercase bg-gradient-to-b from-white via-yellow-200 to-amber-400 bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(250,204,21,0.9)] leading-tight">
+                SELAMAT HARI RAYA 2027
+            </p>
+            <p class="text-xs sm:text-base font-extrabold tracking-widest uppercase text-amber-200 mt-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+                ✨🎆 Meriahkan Raya Bersama Abang Mercun! 🎆✨
+            </p>
+        </div>
+    </div>
 
     <!-- Notifikasi Toast (Gantian alert()) -->
     <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -318,7 +399,8 @@
                 <div class="flex items-center gap-2.5">
                     <div id="welcomeLogoBox" class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black text-base shadow-md overflow-hidden flex-shrink-0">
                         🧨
-                    </div>
+                <p class="relative z-10 font-blackburn text-center text-xs sm:text-sm md:text-base font-black tracking-wider uppercase leading-snug mt-1.5 bg-gradient-to-r from-amber-200 via-white to-amber-200 bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">ABANG MERCUN X BRO'S FIRECRACKER<br><span class="text-amber-400 tracking-widest italic inline-block">COLLABORATION</span></p>
+            </div>
                     <div>
                         <h3 class="text-sm sm:text-base font-extrabold text-white leading-tight">Cara Membuat Pembelian</h3>
                         <p class="text-[11px] text-amber-300 font-semibold">Selamat Datang ke ABANG MERCUN (TELUK GONG)!</p>
@@ -503,6 +585,65 @@
             <!-- Lapisan Gelap Lembut Supaya Logo & Teks Tajuk Kekal Kontras & Jelas -->
             <div class="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/45 to-slate-950/65 pointer-events-none"></div>
 
+            <!-- Ilustrasi Meriam Buluh Besar di Hujung Kiri & Kanan Header (Lapisan Bawah Tulisan) -->
+            <!-- Meriam Kiri (Diterbalikkan menghala ke kanan / tengah) -->
+            <svg class="absolute -left-6 sm:-left-4 bottom-0 w-36 sm:w-56 md:w-64 h-auto pointer-events-none select-none z-0 opacity-90 drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)]" viewBox="0 0 180 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="transform: scaleX(-1);">
+                <!-- Bayang bawah kaki -->
+                <path d="M40 132 L66 135 M112 138 L142 141 M125 112 L152 114 M130 118 L146 119" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Kaki kayu belakang (X) -->
+                <path d="M64 78 L128 138" stroke="#0F172A" stroke-width="11" stroke-linecap="round"/>
+                <path d="M64 78 L128 138" stroke="#92400E" stroke-width="6.5" stroke-linecap="round"/>
+                <!-- Batang meriam buluh hijau -->
+                <g transform="rotate(34 86 68)">
+                    <!-- Badan utama buluh -->
+                    <rect x="20" y="34" width="122" height="46" rx="18" fill="#4D9E0E" stroke="#0F172A" stroke-width="5"/>
+                    <!-- Highlight atas buluh -->
+                    <path d="M36 41 L126 41" stroke="#84CC16" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+                    <!-- Senggat / ruas buluh -->
+                    <path d="M68 35 Q64 57 68 79" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                    <path d="M108 35 Q104 57 108 79" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                    <path d="M103 44 L103 68" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Mulut meriam (bulatan gelap di depan) -->
+                    <ellipse cx="32" cy="57" rx="12" ry="22" fill="#365314" stroke="#0F172A" stroke-width="4.5"/>
+                    <ellipse cx="33" cy="57" rx="7" ry="15" fill="#1A2E05"/>
+                </g>
+                <!-- Kaki kayu depan (X) -->
+                <path d="M148 52 L50 132" stroke="#0F172A" stroke-width="11" stroke-linecap="round"/>
+                <path d="M148 52 L50 132" stroke="#B45309" stroke-width="6.5" stroke-linecap="round"/>
+                <!-- Ikatan tali putih di persilangan kaki -->
+                <ellipse cx="88" cy="100" rx="10" ry="7" transform="rotate(-18 88 100)" fill="#F8FAFC" stroke="#0F172A" stroke-width="3.5"/>
+                <path d="M81 98 L95 102 M83 103 L93 97" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Meriam Kanan (Menghala ke kiri / tengah) -->
+            <svg class="absolute -right-6 sm:-right-4 bottom-0 w-36 sm:w-56 md:w-64 h-auto pointer-events-none select-none z-0 opacity-90 drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)]" viewBox="0 0 180 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Bayang bawah kaki -->
+                <path d="M40 132 L66 135 M112 138 L142 141 M125 112 L152 114 M130 118 L146 119" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Kaki kayu belakang (X) -->
+                <path d="M64 78 L128 138" stroke="#0F172A" stroke-width="11" stroke-linecap="round"/>
+                <path d="M64 78 L128 138" stroke="#92400E" stroke-width="6.5" stroke-linecap="round"/>
+                <!-- Batang meriam buluh hijau -->
+                <g transform="rotate(34 86 68)">
+                    <!-- Badan utama buluh -->
+                    <rect x="20" y="34" width="122" height="46" rx="18" fill="#4D9E0E" stroke="#0F172A" stroke-width="5"/>
+                    <!-- Highlight atas buluh -->
+                    <path d="M36 41 L126 41" stroke="#84CC16" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+                    <!-- Senggat / ruas buluh -->
+                    <path d="M68 35 Q64 57 68 79" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                    <path d="M108 35 Q104 57 108 79" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                    <path d="M103 44 L103 68" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Mulut meriam (bulatan gelap di depan) -->
+                    <ellipse cx="32" cy="57" rx="12" ry="22" fill="#365314" stroke="#0F172A" stroke-width="4.5"/>
+                    <ellipse cx="33" cy="57" rx="7" ry="15" fill="#1A2E05"/>
+                </g>
+                <!-- Kaki kayu depan (X) -->
+                <path d="M148 52 L50 132" stroke="#0F172A" stroke-width="11" stroke-linecap="round"/>
+                <path d="M148 52 L50 132" stroke="#B45309" stroke-width="6.5" stroke-linecap="round"/>
+                <!-- Ikatan tali putih di persilangan kaki -->
+                <ellipse cx="88" cy="100" rx="10" ry="7" transform="rotate(-18 88 100)" fill="#F8FAFC" stroke="#0F172A" stroke-width="3.5"/>
+                <path d="M81 98 L95 102 M83 103 L93 97" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
             <!-- Butang Kawalan Muzik Latar Belakang di Penjuru Atas Kiri Header -->
             <button type="button" id="bgMusicToggleBtn" onclick="toggleBgMusic()"
                 aria-label="Kawalan Muzik Latar Belakang"
@@ -513,47 +654,62 @@
             </button>
 
             <!-- Menu Titik Tiga (⋮) & Butang Troli di Penjuru Atas Kanan Header -->
-            <div class="absolute top-3 right-3 z-30 flex items-center gap-2">
-                <button type="button" onclick="toggleCartModal()"
-                    aria-label="Troli Pesanan"
-                    title="Lihat Troli Pesanan"
-                    class="relative h-9 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 border border-amber-300/80 text-slate-950 font-black flex items-center gap-1.5 shadow-lg transition active:scale-95">
-                    <i class="fa-solid fa-cart-shopping text-sm"></i>
-                    <span id="headerCartCount" class="min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center shadow">0</span>
-                </button>
-                <div class="relative">
-                    <button type="button" id="headerMenuBtn" onclick="toggleHeaderMenu(event)"
-                        aria-label="Menu"
-                        class="w-9 h-9 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-600/80 text-slate-100 flex items-center justify-center shadow-lg transition active:scale-95">
-                        <i class="fa-solid fa-ellipsis-vertical text-base"></i>
+            <div class="absolute top-3 right-3 z-30 flex flex-col items-end gap-1.5">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleCartModal()"
+                        aria-label="Troli Pesanan"
+                        title="Lihat Troli Pesanan"
+                        class="relative h-9 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 border border-amber-300/80 text-slate-950 font-black flex items-center gap-1.5 shadow-lg transition active:scale-95">
+                        <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        <span id="headerCartCount" class="min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center shadow">0</span>
                     </button>
-                    <div id="headerMenuDropdown" class="hidden absolute right-0 mt-2 w-48 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl overflow-hidden text-left">
-                        <button type="button" onclick="toggleHeaderMenu(); toggleOrderTrackModal();"
-                            class="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-100 hover:bg-slate-800 flex items-center gap-2.5 transition border-b border-slate-800">
-                            <i class="fa-solid fa-magnifying-glass-location text-sky-400"></i>
-                            <span>Semak Pesanan</span>
+                    <div class="relative">
+                        <button type="button" id="headerMenuBtn" onclick="toggleHeaderMenu(event)"
+                            aria-label="Menu"
+                            class="w-9 h-9 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-600/80 text-slate-100 flex items-center justify-center shadow-lg transition active:scale-95">
+                            <i class="fa-solid fa-ellipsis-vertical text-base"></i>
                         </button>
-                        <button type="button" onclick="toggleHeaderMenu(); toggleOwnerModal();"
-                            class="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-100 hover:bg-slate-800 flex items-center gap-2.5 transition">
-                            <i class="fa-solid fa-crown text-amber-400"></i>
-                            <span>Panel Pemilik</span>
-                        </button>
+                        <div id="headerMenuDropdown" class="hidden absolute right-0 mt-2 w-48 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl overflow-hidden text-left">
+                            <button type="button" onclick="toggleHeaderMenu(); toggleOrderTrackModal();"
+                                class="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-100 hover:bg-slate-800 flex items-center gap-2.5 transition border-b border-slate-800">
+                                <i class="fa-solid fa-magnifying-glass-location text-sky-400"></i>
+                                <span>Semak Pesanan</span>
+                            </button>
+                            <button type="button" onclick="toggleHeaderMenu(); toggleOwnerModal();"
+                                class="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-100 hover:bg-slate-800 flex items-center gap-2.5 transition">
+                                <i class="fa-solid fa-crown text-amber-400"></i>
+                                <span>Panel Pemilik</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Padat Carian Kategori di Bawah Butang Troli & Titik Tiga -->
+                <div class="relative">
+                    <button type="button" id="headerCatSearchBtn" onclick="toggleHeaderCategoryDropdown(event)"
+                        class="h-7 px-2.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 text-amber-200 text-[10px] font-extrabold tracking-wide flex items-center gap-1 shadow-md whitespace-nowrap transition active:scale-95">
+                        <i class="fa-solid fa-magnifying-glass text-[9px] text-amber-400"></i>
+                        <span>CARIAN KATEGORI</span>
+                        <i class="fa-solid fa-chevron-down text-[8px] text-amber-300/80"></i>
+                    </button>
+                    <div id="headerCategoryDropdown" class="hidden absolute right-0 mt-1.5 w-48 max-h-60 overflow-y-auto bg-slate-900/95 border border-amber-500/40 rounded-xl shadow-2xl text-left backdrop-blur-md">
+                        <!-- Senarai kategori dijana oleh JS -->
                     </div>
                 </div>
             </div>
 
             <!-- Logo Utama di Bahagian Atas & Tengah Halaman (Besar Penuh Header) -->
-            <div id="brandLogoBox" class="relative z-10 w-36 h-36 sm:w-52 sm:h-52 md:w-56 md:h-56 flex items-center justify-center text-slate-950 font-black text-6xl sm:text-7xl overflow-hidden flex-shrink-0">
+            <div id="brandLogoBox" class="relative z-10 w-44 h-44 sm:w-64 sm:h-64 md:w-72 md:h-72 flex items-center justify-center text-slate-950 font-black text-7xl sm:text-8xl overflow-hidden flex-shrink-0">
                 🧨
             </div>
 
             <!-- Tajuk Utama di Tengah -->
             <div class="relative z-10 w-full flex flex-col items-center">
-                <h1 class="relative z-10 font-the-blue-wave text-3xl sm:text-5xl font-normal tracking-wide uppercase bg-gradient-to-b from-white via-yellow-200 to-amber-400 bg-clip-text text-transparent drop-shadow">
+                <h1 class="relative z-10 font-golden-panda text-3xl sm:text-5xl font-normal tracking-wide uppercase bg-gradient-to-b from-white via-yellow-200 to-amber-400 bg-clip-text text-transparent drop-shadow">
                     ABANG <span class="bg-gradient-to-b from-yellow-200 via-red-400 to-red-600 bg-clip-text text-transparent">MERCUN</span>
                 </h1>
                 <p class="relative z-10 text-xs sm:text-base font-extrabold tracking-widest uppercase text-amber-300 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] -mt-0.5">(TELUK GONG)</p>
-                <p class="relative z-10 text-center text-xs sm:text-sm md:text-base font-black tracking-wider uppercase leading-snug mt-1.5 bg-gradient-to-r from-amber-200 via-white to-amber-200 bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]" style="font-family: 'Fredoka', 'Inter', sans-serif;">ABANG MERCUN X BRO'S FIRECRACKER<br><span class="text-amber-400 tracking-widest">COLLABORATION RAYA 2027!</span></p>
+                <p class="relative z-10 font-blackburn text-center text-xs sm:text-sm md:text-base font-black tracking-wider uppercase leading-snug mt-1.5 bg-gradient-to-r from-amber-200 via-white to-amber-200 bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">ABANG MERCUN X BRO'S FIRECRACKER<br><span class="text-amber-400 tracking-widest italic inline-block">COLLABORATION</span></p>
             </div>
 
             <!-- 2 LALUAN BANNER TERBANG DITURUNKAN LALU TEPAT DI ATAS KEPALA BUDAK-BUDAK -->
@@ -1249,7 +1405,7 @@
                             <label class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-amber-500/50 text-amber-300 font-bold text-xs sm:text-sm rounded-xl cursor-pointer flex items-center justify-center gap-2 transition active:scale-95 whitespace-nowrap">
                                 <i class="fa-solid fa-upload"></i>
                                 <span>Muat Naik Logo dari Galeri</span>
-                                <input type="file" id="brandLogoFileInput" accept="image/*" onchange="handleLocalImageUpload(event, 'brandLogoUrlInput', 'brandLogoPreviewBox', 300, 0.78)" class="hidden">
+                                <input type="file" id="brandLogoFileInput" accept="image/png,image/*" onchange="handleLocalImageUpload(event, 'brandLogoUrlInput', 'brandLogoPreviewBox', 480, 0.92, 'image/png')" class="hidden">
                             </label>
                             <input type="text" id="brandLogoUrlInput" placeholder="Atau tampal pautan gambar logo (URL https://...)"
                                 class="flex-1 px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500">
@@ -2313,6 +2469,11 @@
                 bgMusicAudio.play().catch(() => {});
             }
 
+            // Lancarkan animasi roket bunga api & letupan teks SELAMAT HARI RAYA 2027
+            if (typeof triggerRayaIntroFirework === "function") {
+                triggerRayaIntroFirework();
+            }
+
             const mascot = document.getElementById("mascotPromoExpanded");
             const waBtn = document.getElementById("floatingWhatsappBtn");
             if (mascot) {
@@ -2584,7 +2745,7 @@
             showToast("Logo dikembalikan kepada ikon asal (🧨).", "info");
         }
 
-        function handleLocalImageUpload(event, targetInputId, previewBoxId, maxDim = 420, quality = 0.75) {
+        function handleLocalImageUpload(event, targetInputId, previewBoxId, maxDim = 420, quality = 0.75, outputMime = "image/jpeg") {
             const file = event.target?.files?.[0];
             if (!file) return;
 
@@ -2607,8 +2768,11 @@
                     canvas.width = w;
                     canvas.height = h;
                     const ctx = canvas.getContext("2d");
+                    ctx.clearRect(0, 0, w, h);
                     ctx.drawImage(img, 0, 0, w, h);
-                    const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
+                    const compressedDataUrl = outputMime === "image/png"
+                        ? canvas.toDataURL("image/png")
+                        : canvas.toDataURL(outputMime, quality);
 
                     const targetInput = document.getElementById(targetInputId);
                     if (targetInput) targetInput.value = compressedDataUrl;
@@ -4332,7 +4496,41 @@ ${promoText}
         function toggleHeaderMenu(e) {
             if (e) e.stopPropagation();
             const dd = document.getElementById("headerMenuDropdown");
+            const catDd = document.getElementById("headerCategoryDropdown");
+            if (catDd) catDd.classList.add("hidden");
             if (dd) dd.classList.toggle("hidden");
+        }
+
+        function toggleHeaderCategoryDropdown(e) {
+            if (e) e.stopPropagation();
+            const catDd = document.getElementById("headerCategoryDropdown");
+            const dd = document.getElementById("headerMenuDropdown");
+            if (dd) dd.classList.add("hidden");
+            if (!catDd) return;
+
+            const willOpen = catDd.classList.contains("hidden");
+            if (willOpen) {
+                catDd.innerHTML = categories.map(cat => {
+                    const isSelected = selectedCategory === cat;
+                    const safeCat = cat.replace(/'/g, "\\'");
+                    return `
+                        <button type="button" onclick="selectCategoryFromHeader('${safeCat}')"
+                            class="w-full px-3 py-2 text-[11px] font-bold flex items-center justify-between gap-2 border-b border-slate-800/80 last:border-b-0 transition ${
+                                isSelected ? "bg-amber-500/20 text-amber-300" : "text-slate-100 hover:bg-slate-800"
+                            }">
+                            <span class="truncate">${cat}</span>
+                            ${isSelected ? `<i class="fa-solid fa-check text-[10px] text-amber-400"></i>` : ""}
+                        </button>
+                    `;
+                }).join("");
+            }
+            catDd.classList.toggle("hidden");
+        }
+
+        function selectCategoryFromHeader(cat) {
+            selectCategory(cat);
+            document.getElementById("headerCategoryDropdown")?.classList.add("hidden");
+            document.getElementById("productsGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
         document.addEventListener("click", (e) => {
@@ -4340,6 +4538,11 @@ ${promoText}
             const btn = document.getElementById("headerMenuBtn");
             if (dd && !dd.classList.contains("hidden") && !dd.contains(e.target) && (!btn || !btn.contains(e.target))) {
                 dd.classList.add("hidden");
+            }
+            const catDd = document.getElementById("headerCategoryDropdown");
+            const catBtn = document.getElementById("headerCatSearchBtn");
+            if (catDd && !catDd.classList.contains("hidden") && !catDd.contains(e.target) && (!catBtn || !catBtn.contains(e.target))) {
+                catDd.classList.add("hidden");
             }
         });
 
@@ -4971,6 +5174,47 @@ ${promoText}
         // =====================================================================
         // KANVAS ANIMASI BUNGA API LATAR HADAPAN
         // =====================================================================
+        function triggerRayaIntroFirework() {
+            const overlay = document.getElementById("rayaFireworkIntroOverlay");
+            const rocket = document.getElementById("rayaRocketEl");
+            const textEl = document.getElementById("rayaTextBurstEl");
+            if (!overlay || !rocket || !textEl) return;
+
+            overlay.classList.remove("hidden");
+            textEl.classList.add("hidden");
+            textEl.classList.remove("raya-text-burst");
+
+            rocket.classList.remove("hidden", "raya-rocket-launch");
+            void rocket.offsetWidth;
+            rocket.classList.add("raya-rocket-launch");
+
+            // Apabila roket sampai di puncak, meletup & keluarkan teks
+            setTimeout(() => {
+                rocket.classList.add("hidden");
+                rocket.classList.remove("raya-rocket-launch");
+
+                // Cetuskan letupan bunga api besar pada kanvas utama
+                if (typeof window.spawnCustomFireworkBurst === "function") {
+                    const cx = window.innerWidth * 0.5;
+                    const cy = window.innerHeight * 0.38;
+                    window.spawnCustomFireworkBurst(cx, cy, 70);
+                    setTimeout(() => window.spawnCustomFireworkBurst(cx - 120, cy - 30, 45), 180);
+                    setTimeout(() => window.spawnCustomFireworkBurst(cx + 120, cy - 20, 45), 320);
+                }
+
+                textEl.classList.remove("hidden", "raya-text-burst");
+                void textEl.offsetWidth;
+                textEl.classList.add("raya-text-burst");
+            }, 1020);
+
+            // Sembunyikan overlay selepas animasi selesai
+            setTimeout(() => {
+                textEl.classList.add("hidden");
+                textEl.classList.remove("raya-text-burst");
+                overlay.classList.add("hidden");
+            }, 4500);
+        }
+
         function initFireworksAnimation() {
             const canvas = document.getElementById("fireworksCanvas");
             if (!canvas) return;
@@ -4986,13 +5230,13 @@ ${promoText}
             const particles = [];
             const colors = ["#F59E0B", "#EF4444", "#10B981", "#38BDF8", "#FDE047", "#F472B6"];
 
-            function spawnBurst() {
-                const x = Math.random() * canvas.width;
-                const y = Math.random() * (canvas.height * 0.45);
+            function spawnBurst(customX, customY, count = 26) {
+                const x = typeof customX === "number" ? customX : Math.random() * canvas.width;
+                const y = typeof customY === "number" ? customY : Math.random() * (canvas.height * 0.45);
                 const color = colors[Math.floor(Math.random() * colors.length)];
-                for (let i = 0; i < 26; i++) {
-                    const angle = (Math.PI * 2 * i) / 26;
-                    const speed = 1.2 + Math.random() * 2.6;
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count;
+                    const speed = 1.2 + Math.random() * (count > 30 ? 4.2 : 2.6);
                     particles.push({
                         x,
                         y,
@@ -5003,8 +5247,14 @@ ${promoText}
                     });
                 }
             }
+            window.spawnCustomFireworkBurst = spawnBurst;
 
-            setInterval(spawnBurst, 2600);
+            setInterval(() => spawnBurst(), 2600);
+
+            // Pancaran bunga api interaktif apabila pengguna menekan / menyentuh skrin
+            window.addEventListener("pointerdown", (e) => {
+                spawnBurst(e.clientX, e.clientY, 22);
+            }, { passive: true });
 
             function animate() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
