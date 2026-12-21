@@ -336,6 +336,10 @@
                     <div>
                         <p class="font-bold text-white">Pilih Produk</p>
                         <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Tekan gambar untuk Gambar dan video mercun.</p>
+                        <div class="mt-1.5 pt-1.5 border-t border-slate-800/80 space-y-0.5 text-[10px] sm:text-[11px] text-slate-300">
+                            <p><span class="text-sky-300 font-bold">EJEN STOK :</span> stok yang EJEN ada.</p>
+                            <p><span class="text-amber-300 font-bold">STOK GUDANG :</span> Stok yang perlu EJEN ambil dan ambil masa 1-2hari untuk lengkapkan pesanan.</p>
+                        </div>
                     </div>
                 </div>
 
@@ -363,9 +367,20 @@
                     </div>
                 </div>
 
+                <div class="flex items-start gap-3 bg-gradient-to-r from-sky-950/90 via-blue-950/80 to-indigo-950/90 border border-sky-400/70 rounded-xl p-3 shadow-lg shadow-sky-500/15 ring-1 ring-sky-400/30">
+                    <span class="w-6 h-6 rounded-full bg-sky-500 text-slate-950 font-black text-xs flex items-center justify-center flex-shrink-0 mt-0.5 shadow-md shadow-sky-500/40">5</span>
+                    <div>
+                        <p class="font-extrabold text-sky-300 flex items-center gap-1.5">
+                            <span>Semak Pembelian</span>
+                            <i class="fa-solid fa-magnifying-glass-location text-xs text-sky-400"></i>
+                        </p>
+                        <p class="text-[11px] sm:text-xs text-sky-100/90 mt-0.5">Semak pembelian di <span class="px-1.5 py-0.5 rounded bg-sky-500/25 border border-sky-400/50 text-sky-300 font-black">"SEMAK PESANAN"</span> untuk pantau pesanan.</p>
+                    </div>
+                </div>
+
                 <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-2.5 text-[11px] text-emerald-200 flex items-center gap-2">
                     <i class="fa-brands fa-whatsapp text-emerald-400 text-base flex-shrink-0"></i>
-                    <span>Apa-apa pertanyaan atau mercun korang cari takde ? Cari kita kat WhatsApp dengan tekan butang "Roger Kita🤟" di halaman utama.</span>
+                    <span>Pertanyaan atau MERCUN korang cari takde ? Cari kita kat Whatsapp dengan tekan butang whatsapp di halaman utama.</span>
                 </div>
 
                 <button type="button" onclick="closeWelcomeGuideModal()"
@@ -756,9 +771,10 @@
     <!-- BUTANG TERAPUNG WHATSAPP                                              -->
     <!-- ===================================================================== -->
     <a id="floatingWhatsappBtn" href="https://wa.me/601115006143" target="_blank" rel="noopener noreferrer"
-        class="fixed bottom-5 right-4 z-40 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-2xl border border-emerald-400/50 flex items-center gap-2 transition active:scale-95 floating-bubble-pulse-1">
-        <i class="fa-brands fa-whatsapp text-lg"></i>
-        <span>Roger Kita 🤟</span>
+        aria-label="WhatsApp"
+        title="Hubungi kami di WhatsApp"
+        class="fixed bottom-5 right-4 z-40 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl border border-emerald-400/50 flex items-center justify-center transition active:scale-95 floating-bubble-pulse-1">
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
     </a>
 
     <!-- ===================================================================== -->
@@ -2153,9 +2169,11 @@
         let selectedCategory = "SEMUA PRODUK";
         // Menyimpan variasi aktif yang dipilih bagi setiap kad produk: { productId: variationIndex }
         let selectedVariations = {};
-        // Kawalan Halaman Produk (8 produk setiap halaman, 2 grid = 4 baris)
+        // Kawalan Halaman Produk (8 produk setiap halaman untuk 1 kategori, 3 kategori setiap halaman untuk SEMUA PRODUK)
         const PRODUCTS_PER_PAGE = 8;
+        const CATEGORIES_PER_PAGE = 3;
         let currentProductPage = 1;
+        let currentCategoryPage = 1;
 
         // Keadaan Lucky Wheel Semasa
         let currentWheelRotation = 0;
@@ -2868,6 +2886,7 @@
         function selectCategory(cat) {
             selectedCategory = cat;
             currentProductPage = 1;
+            currentCategoryPage = 1;
             renderCategoryTabs();
             renderProducts();
         }
@@ -2969,7 +2988,7 @@
                 `;
             };
 
-            // Paparan berkelompok mengikut kategori apabila "SEMUA PRODUK" dipilih
+            // Paparan berkelompok mengikut kategori apabila "SEMUA PRODUK" dipilih (3 kategori setiap halaman)
             if (selectedCategory === "SEMUA PRODUK") {
                 if (titleEl) {
                     titleEl.innerHTML = `<span class="w-2 h-6 bg-amber-500 rounded-full inline-block"></span>SEMUA PRODUK`;
@@ -2978,7 +2997,13 @@
                     countEl.textContent = `${products.length} produk`;
                 }
 
-                const orderedCats = categories.filter(c => c !== "SEMUA PRODUK");
+                const orderedCats = categories.filter(c => c !== "SEMUA PRODUK" && products.some(p => p.category === c));
+                const totalCatPages = Math.max(1, Math.ceil(orderedCats.length / CATEGORIES_PER_PAGE));
+                if (currentCategoryPage > totalCatPages) currentCategoryPage = totalCatPages;
+
+                const startCatIdx = (currentCategoryPage - 1) * CATEGORIES_PER_PAGE;
+                const pageCats = orderedCats.slice(startCatIdx, startCatIdx + CATEGORIES_PER_PAGE);
+
                 const categoryAccents = [
                     "border-amber-500 text-amber-300",
                     "border-sky-500 text-sky-300",
@@ -2988,12 +3013,12 @@
                     "border-fuchsia-500 text-fuchsia-300"
                 ];
 
-                const sectionsHtml = orderedCats.map((cat, idx) => {
+                const sectionsHtml = pageCats.map((cat, idx) => {
                     const catItems = products.filter(p => p.category === cat);
                     if (catItems.length === 0) return "";
                     const previewItems = catItems.slice(0, 5);
                     const hasMore = catItems.length > 5;
-                    const accent = categoryAccents[idx % categoryAccents.length];
+                    const accent = categoryAccents[(startCatIdx + idx) % categoryAccents.length];
                     const safeCat = cat.replace(/'/g, "\\'");
 
                     return `
@@ -3024,7 +3049,7 @@
                         <p class="text-sm font-bold">Tiada produk buat masa ini.</p>
                     </div>
                 `;
-                renderPaginationControls(0, 1);
+                renderPaginationControls(orderedCats.length, totalCatPages, true);
                 return;
             }
 
@@ -3054,7 +3079,7 @@
             }
 
             grid.innerHTML = pageItems.map(renderProductCard).join("");
-            renderPaginationControls(filtered.length, totalPages);
+            renderPaginationControls(filtered.length, totalPages, false);
         }
 
         function selectProductVariation(productId, varIdx) {
@@ -3062,28 +3087,31 @@
             renderProducts();
         }
 
-        function renderPaginationControls(totalItems, totalPages) {
+        function renderPaginationControls(totalItems, totalPages, isCategoryMode = false) {
             const wrapper = document.getElementById("paginationControls");
             const list = document.getElementById("pageNumbersList");
             const prevBtn = document.getElementById("prevPageBtn");
             const nextBtn = document.getElementById("nextPageBtn");
             if (!wrapper || !list) return;
 
-            if (totalItems <= PRODUCTS_PER_PAGE) {
+            const perPage = isCategoryMode ? CATEGORIES_PER_PAGE : PRODUCTS_PER_PAGE;
+            const activePage = isCategoryMode ? currentCategoryPage : currentProductPage;
+
+            if (totalItems <= perPage || totalPages <= 1) {
                 wrapper.classList.add("hidden");
                 return;
             }
 
             wrapper.classList.remove("hidden");
-            if (prevBtn) prevBtn.disabled = currentProductPage <= 1;
-            if (nextBtn) nextBtn.disabled = currentProductPage >= totalPages;
+            if (prevBtn) prevBtn.disabled = activePage <= 1;
+            if (nextBtn) nextBtn.disabled = activePage >= totalPages;
 
             let buttonsHtml = "";
             for (let i = 1; i <= totalPages; i++) {
                 buttonsHtml += `
                     <button type="button" onclick="goToProductPage(${i})"
                         class="w-8 h-8 rounded-xl text-xs font-extrabold border transition ${
-                            i === currentProductPage
+                            i === activePage
                                 ? "bg-amber-500 text-slate-950 border-amber-400 shadow-md"
                                 : "bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700"
                         }">
@@ -3095,15 +3123,23 @@
         }
 
         function changeProductPage(delta) {
-            currentProductPage += delta;
+            if (selectedCategory === "SEMUA PRODUK") {
+                currentCategoryPage += delta;
+            } else {
+                currentProductPage += delta;
+            }
             renderProducts();
-            document.getElementById("currentCategoryTitle")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            document.getElementById("productsGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
         function goToProductPage(page) {
-            currentProductPage = page;
+            if (selectedCategory === "SEMUA PRODUK") {
+                currentCategoryPage = page;
+            } else {
+                currentProductPage = page;
+            }
             renderProducts();
-            document.getElementById("currentCategoryTitle")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            document.getElementById("productsGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
         // =====================================================================
